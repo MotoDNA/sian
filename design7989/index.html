@@ -137,6 +137,7 @@ ol,ul{list-style:none}
 .loc .li small{display:block;font-size:12px;letter-spacing:.08em;opacity:.6;margin-bottom:2px}
 .loc .li b{font-weight:600}
 .loc .li a{display:inline-flex;align-items:center;min-height:44px}
+.loc .pl{display:block;width:100%;max-width:300px;margin-top:6px;cursor:zoom-in}
 .loc .mp{min-height:360px;background:#e5e5e5;border-radius:4px;overflow:hidden}
 .loc iframe{display:block;width:100%;height:100%;min-height:360px;border:0}
 @media (max-width:700px){.loc{grid-template-columns:1fr}}
@@ -158,8 +159,8 @@ ol,ul{list-style:none}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 .cinfo p{margin-bottom:10px}
 .cinfo .big{font-size:clamp(24px,2.6vw,38px);font-weight:700;color:var(--g)}
-.cinfo .rm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px}
-.cinfo .rm img{aspect-ratio:3/4;object-fit:cover;width:100%;cursor:zoom-in}
+.cinfo .rm{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:22px}
+.cinfo .rm img{aspect-ratio:4/3;object-fit:cover;width:100%;cursor:zoom-in}
 form.cf{display:grid;gap:14px}
 form.cf label{font-size:13px;font-weight:500;display:grid;gap:6px}
 form.cf input,form.cf select,form.cf textarea{font:inherit;padding:12px;border:1px solid #bbb;background:#fff;color:#111;min-height:46px;border-radius:0;width:100%}
@@ -234,6 +235,10 @@ form.cf button{background:var(--g);color:#fff;padding:14px;font-weight:700;min-h
 .vc .nav .lg{font-weight:900;font-size:17px;letter-spacing:.04em}
 .vc .nav nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:14px;font-weight:500}
 .vc .nav nav a{min-height:44px;display:flex;align-items:center}
+.vc .sgn{position:relative;overflow:hidden;height:clamp(220px,40vw,620px);background:#222;border-bottom:1px solid #111}
+.vc .sgn>img:not(.lit){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.vc .sgn .lit{object-position:50% 50%}
+.vc .sgn .bulb{bottom:14px}
 .vc .split{display:grid;grid-template-columns:minmax(300px,42%) 1fr;min-height:calc(100vh - 64px)}
 @media(max-width:800px){.vc .split{grid-template-columns:1fr}}
 .vc .idx{padding:clamp(24px,4vw,64px) clamp(20px,4vw,72px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #111}
@@ -289,7 +294,7 @@ var ORDER=['diary','calendar','publication','poster','goods'];
 var CO={name:'(주)디자인7989',addr:'경기도 파주시 회동길 513-1, 302호',tel:'031-949-7989',fax:'031-949-7990',mail:'kdy1500@naver.com',telh:'0319497989',ceo:'김두영'};
 var SLOGAN='일상에 머무는 디자인,<br>브랜드의 내일을 만듭니다.';
 var HERO=['p01','p76','p81','p45'];
-var RM=['o1','o2','o3'];
+var RM=['o1','o2','o3','o4'];
 
 function cnt(id){return C[id].ph.length}
 function total(){var n=0;ORDER.forEach(function(i){n+=cnt(i)});return n}
@@ -319,12 +324,12 @@ function about(){
  [['기획·디자인',['편집 디자인','그래픽 디자인','브랜드 디자인','패키지 디자인']],['영업본부',['B2B 영업','B2C 영업','B2G 영업','인·아웃바운드 영업']],['제작',['인쇄','제본','후가공','품질관리','납품']],['경영지원',['인사·총무','재무·회계','A/S 민원관리']]].map(function(d){return '<div class="d"><b>'+d[0]+'</b>'+d[1].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}).join('')+'</div></div>'+
  '<div class="facts"><div><b>ONE STOP</b><span>기획 · 인쇄 · 제본 · 후가공 · 배송 및 보관</span></div><div><b>당일 현장 납품</b><span>서울 및 일부 수도권, 제작 완료 당일</span></div><div><b>1~2일 내 발송</b><span>지방 및 수도권 전 지역 소분 후 출고</span></div><div><b>옵셋 인쇄기 3대</b><span>협력사 (주)상림 · 일본 제조</span></div></div>'+
  '<table class="eq"><tr><th>설비명 (협력사 상림)</th><th>제조국</th><th>대수</th><th>생산속도</th></tr><tr><td>슈퍼고모리 5색</td><td>일본</td><td>1</td><td>16,000/h</td></tr><tr><td>슈퍼고모리 4색</td><td>일본</td><td>1</td><td>17,000/h</td></tr><tr><td>미쓰비시 4색</td><td>일본</td><td>1</td><td>15,000/h</td></tr></table>'+
- '<h3 class="oh">Location</h3><div class="loc"><div class="li"><div><small>주소</small><b>'+CO.name+'</b><br>'+CO.addr+'</div><div><small>주차</small>[주차 가능 여부·대수 — 확인 필요]</div><div><small>전화</small><a href="tel:'+CO.telh+'">'+CO.tel+'</a></div><div><a href="https://maps.google.com/maps?q='+encodeURIComponent(CO.addr)+'" target="_blank" rel="noopener">구글지도에서 크게 보기 →</a></div></div><div class="mp"><iframe title="'+CO.name+' 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+encodeURIComponent(CO.addr)+'&hl=ko&z=16&output=embed"></iframe></div></div>'+
+ '<h3 class="oh">Location</h3><div class="loc"><div class="li"><div><small>주소</small><b>'+CO.name+'</b><br>'+CO.addr+'</div><div><small>주차</small>[주차 가능 여부·대수 — 확인 필요]</div><div><small>전화</small><a href="tel:'+CO.telh+'">'+CO.tel+'</a></div><div><a href="https://maps.google.com/maps?q='+encodeURIComponent(CO.addr)+'" target="_blank" rel="noopener">구글지도에서 크게 보기 →</a></div><div><small>건물 입구 표지</small><img class="pl" loading="lazy" data-lb="img/plate.jpg" src="img/plate.jpg" alt="회동길 513-1 건물 번호판"></div></div><div class="mp"><iframe title="'+CO.name+' 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+encodeURIComponent(CO.addr)+'&hl=ko&z=16&output=embed"></iframe></div></div>'+
  '<p class="ph-sub">대표 인사말: [대표 인사말 — 확정 필요]</p></section>'}
 
 function contact(){
  var opts=['다이어리 (노트·플래너 포함)','달력','간행물','포스터·인쇄물','굿즈·기타'].map(function(o){return '<option>'+o+'</option>'}).join('');
- return '<section class="ct wrap"><h2 class="h2">Contact</h2><p class="sub">제작 품목과 수량을 남겨 주시면 담당자가 연락드립니다.</p><div class="cgrid"><div class="cinfo"><p class="big">T '+CO.tel+'</p><p>'+CO.name+'<br>'+CO.addr+'<br>대표 '+CO.ceo+'<br>FAX '+CO.fax+'<br>E-mail '+CO.mail+'</p><div class="rm">'+RM.map(function(k){return '<img loading="lazy" data-lb="'+I(k)+'" src="'+I(k)+'" alt="사무실 모습">'}).join('')+'</div><p class="ph-sub">사무실 사진 3장은 보내 주신 사진입니다. 실제 사무실이 맞는지 확인이 필요합니다.</p></div>'+
+ return '<section class="ct wrap"><h2 class="h2">Contact</h2><p class="sub">제작 품목과 수량을 남겨 주시면 담당자가 연락드립니다.</p><div class="cgrid"><div class="cinfo"><p class="big">T '+CO.tel+'</p><p>'+CO.name+'<br>'+CO.addr+'<br>대표 '+CO.ceo+'<br>FAX '+CO.fax+'<br>E-mail '+CO.mail+'</p><div class="rm">'+RM.map(function(k){return '<img loading="lazy" data-lb="'+I(k)+'" src="'+I(k)+'" alt="사무실 모습">'}).join('')+'</div><p class="ph-sub">사무실 사진 4장은 보내 주신 사진을 흑백으로 바꾼 것입니다.</p></div>'+
  '<div><form class="cf" novalidate><div class="two"><label>성함 / 회사명<input name="n" placeholder="홍길동 / (주)OO" required></label><label>연락처<input name="t" inputmode="tel" placeholder="010-0000-0000" required></label></div><div class="two"><label>제작 품목<select name="i">'+opts+'</select></label><label>예상 수량<input name="q" placeholder="예: 1,000부"></label></div><label>희망 납기<input name="d" placeholder="예: 2027년 1월 중"></label><label>문의 내용 (선택)<textarea name="m" rows="4" placeholder="규격, 원단, 후가공 등 알고 계신 내용을 적어 주세요"></textarea></label><label class="agree"><input type="checkbox" name="a"> 개인정보 수집·이용에 동의합니다.</label><button type="submit">상담 신청하기 (시안 · 실제 전송 안 됨)</button></form>'+
  '<div class="msgc" aria-live="polite"></div><p class="expl">시안에서는 전송되지 않습니다. 실제 제작 단계에서는 접수 내용이 구글 시트에 쌓이고, 대표님 메신저로 알림이 가도록 연결할 수 있습니다. 카카오 알림톡은 발송 서비스 가입과 문구 승인이 필요하고 건당 비용이 듭니다. “나에게 보내기”는 무료지만 1명만 받을 수 있습니다.</p></div></div></section>'}
 
@@ -362,9 +367,10 @@ var VB={
 function navC(){return '<header class="nav"><a class="lg" href="#c">'+LG()+'</a><nav><a href="#c-about">About</a><a href="#c-works">Works</a><a href="#c-contact">Contact</a></nav></header>'}
 function idxC(){
  return '<div class="split"><div class="idx"><div><h1>'+SLOGAN+'</h1><ol>'+ORDER.map(function(id,i){return '<li><a href="#c-'+id+'" data-pv="'+id+'" class="'+(i===0?'on':'')+'">'+C[id].n+'<span>'+('0'+(i+1))+' · '+cnt(id)+'</span></a></li>'}).join('')+'</ol></div><p>'+CO.name+' · T '+CO.tel+'</p></div><div class="pv">'+ORDER.map(function(id,i){return '<img src="'+I(C[id].cover)+'" data-pvi="'+id+'" class="'+(i===0?'on':'')+'" alt="'+C[id].n+'">'}).join('')+'</div></div>'}
+function sgnC(){return '<div class="hero sgn"><img src="'+I('p01')+'" alt="DESIGN 7989 간판"><img class="lit" src="img/p01-lit.jpg" alt="">'+heroBulb()+'</div>'}
 var VC={
- home:function(){return navC()+idxC()+flip()+about()+proc()+contact()+foot()},
- works:function(){return navC()+idxC()+foot()},
+ home:function(){return navC()+sgnC()+idxC()+flip()+about()+proc()+contact()+foot()},
+ works:function(){return navC()+sgnC()+idxC()+foot()},
  about:function(){return navC()+about()+proc()+foot()},
  contact:function(){return navC()+contact()+foot()},
  cat:function(id){return navC()+catpage('c',id)}
