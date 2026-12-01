@@ -235,10 +235,6 @@ form.cf button{background:var(--g);color:#fff;padding:14px;font-weight:700;min-h
 .vc .nav .lg{font-weight:900;font-size:17px;letter-spacing:.04em}
 .vc .nav nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:14px;font-weight:500}
 .vc .nav nav a{min-height:44px;display:flex;align-items:center}
-.vc .sgn{position:relative;overflow:hidden;height:clamp(220px,40vw,620px);background:#222;border-bottom:1px solid #111}
-.vc .sgn>img:not(.lit){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.vc .sgn .lit{object-position:50% 50%}
-.vc .sgn .bulb{bottom:14px}
 .vc .split{display:grid;grid-template-columns:minmax(300px,42%) 1fr;min-height:calc(100vh - 64px)}
 @media(max-width:800px){.vc .split{grid-template-columns:1fr}}
 .vc .idx{padding:clamp(24px,4vw,64px) clamp(20px,4vw,72px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #111}
@@ -367,10 +363,9 @@ var VB={
 function navC(){return '<header class="nav"><a class="lg" href="#c">'+LG()+'</a><nav><a href="#c-about">About</a><a href="#c-works">Works</a><a href="#c-contact">Contact</a></nav></header>'}
 function idxC(){
  return '<div class="split"><div class="idx"><div><h1>'+SLOGAN+'</h1><ol>'+ORDER.map(function(id,i){return '<li><a href="#c-'+id+'" data-pv="'+id+'" class="'+(i===0?'on':'')+'">'+C[id].n+'<span>'+('0'+(i+1))+' · '+cnt(id)+'</span></a></li>'}).join('')+'</ol></div><p>'+CO.name+' · T '+CO.tel+'</p></div><div class="pv">'+ORDER.map(function(id,i){return '<img src="'+I(C[id].cover)+'" data-pvi="'+id+'" class="'+(i===0?'on':'')+'" alt="'+C[id].n+'">'}).join('')+'</div></div>'}
-function sgnC(){return '<div class="hero sgn"><img src="'+I('p01')+'" alt="DESIGN 7989 간판"><img class="lit" src="img/p01-lit.jpg" alt="">'+heroBulb()+'</div>'}
 var VC={
- home:function(){return navC()+sgnC()+idxC()+flip()+about()+proc()+contact()+foot()},
- works:function(){return navC()+sgnC()+idxC()+foot()},
+ home:function(){return navC()+idxC()+flip()+about()+proc()+contact()+foot()},
+ works:function(){return navC()+idxC()+foot()},
  about:function(){return navC()+about()+proc()+foot()},
  contact:function(){return navC()+contact()+foot()},
  cat:function(id){return navC()+catpage('c',id)}
@@ -436,12 +431,17 @@ function lbList(el){
  return a;
 }
 
-function wireLt(el,btn){
+var SG={x0:.325,x1:.652,y0:.23,y1:.80,w:2184,h:1568};
+function signHit(el,cx,cy){var r=el.getBoundingClientRect(),W=r.width,H=r.height,k=Math.max(W/SG.w,H/SG.h),ox=(W-SG.w*k)/2,oy=(H-SG.h*k)/2,px=((cx-r.left-ox)/k)/SG.w,py=((cy-r.top-oy)/k)/SG.h;return px>=SG.x0&&px<=SG.x1&&py>=SG.y0&&py<=SG.y1}
+function wireLt(el,btn,sign){
  var pin=false,hold=null,block=false;
  var cl=function(){if(hold){clearTimeout(hold);hold=null}};
- el.addEventListener('mouseenter',function(){if(!block&&!pin)el.classList.add('on')});
+ if(sign){
+  var mv=function(e){if(pin)return;if(signHit(el,e.clientX,e.clientY)){if(!block)el.classList.add('on')}else{el.classList.remove('on')}};
+  el.addEventListener('mouseenter',mv);el.addEventListener('mousemove',mv);
+ }else el.addEventListener('mouseenter',function(){if(!block&&!pin)el.classList.add('on')});
  el.addEventListener('mouseleave',function(){block=false;if(!pin)el.classList.remove('on')});
- el.addEventListener('touchstart',function(){cl();hold=setTimeout(function(){el.classList.add('on')},280)},{passive:true});
+ el.addEventListener('touchstart',function(e){cl();var t=e.touches[0];if(sign&&!signHit(el,t.clientX,t.clientY))return;hold=setTimeout(function(){el.classList.add('on')},280)},{passive:true});
  el.addEventListener('touchmove',cl,{passive:true});
  el.addEventListener('touchend',function(){cl();if(!pin)el.classList.remove('on')});
  el.addEventListener('touchcancel',function(){cl();if(!pin)el.classList.remove('on')});
@@ -450,7 +450,7 @@ function wireLt(el,btn){
 }
 function wire(root){
  root.querySelectorAll('.fl').forEach(function(el){wireLt(el,el.querySelector('.bulb'))});
- root.querySelectorAll('.hero').forEach(function(h){if(h.querySelector('.lit'))wireLt(h,h.querySelector('.bulb'))});
+ root.querySelectorAll('.hero').forEach(function(h){if(h.querySelector('.lit'))wireLt(h,h.querySelector('.bulb'),true)});
  root.querySelectorAll('[data-lb]').forEach(function(el){el.addEventListener('click',function(){openLb(el.getAttribute('data-lb'),lbList(el))})});
  root.querySelectorAll('[data-wheel]').forEach(function(s){
   s.addEventListener('wheel',function(e){
