@@ -325,7 +325,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 var KEY='sa_admin_content',INBOX='sa_admin_inbox',HIST='sa_admin_hist';
 var PWK='sa_admin_pw';
 /* 디자인SA 홈페이지 주소(시안: sian.dnalabs.kr)에서는 서버(구글 Apps Script)에 저장. 그 밖의 주소(내 컴퓨터 등)에서는 연습 모드 */
-var API=/(^|\.)dnalabs\.kr$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbzCSO86jrrHiKhSxjpoSyqcyLOhTtGv8HNvcofIbi1I3Ep61UGxSR-x3-yKWagr8f9z/exec':'';
+var API=/(^|\.)(dnalabs|designsa)\.kr$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbzCSO86jrrHiKhSxjpoSyqcyLOhTtGv8HNvcofIbi1I3Ep61UGxSR-x3-yKWagr8f9z/exec':'';
 var PRACTICE=!API,PW='',INB=[],HISTS=[],LOADED=false;
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function rawApi(body,tries){tries=tries||3;body.password=PW;

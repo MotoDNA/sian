@@ -553,6 +553,7 @@ var LP={ds:[['ds06','ds07']],uj:[['uj08','uj09']],mw:[['mw05','mw06'],['mw02','m
 ORDER.forEach(function(id){var p=P[id];p.gallery=p.all.slice();p.light=LP[id]||[];p.ba=[];p.type='아파트'});
 var DEFC=JSON.parse(JSON.stringify({P:P,ORDER:ORDER,DIM:DIM}));
 var UP={},IS_SIAN=/sian\.dnalabs\.kr$/.test(location.hostname)||location.protocol==='file:';
+if(!IS_SIAN)document.title='디자인SA (DESIGN SA) · 서울 마포 인테리어';
 /* 메인 '조명 하나로 달라지는 집': 조명 사진이 있는 앞쪽 현장 3곳의 1번 쌍 */
 function mainLights(){var out=[];ORDER.forEach(function(id){var p=P[id];if(out.length<3&&p.light&&p.light.length)out.push([p.light[0][0],p.light[0][1],p.name])});return out}
 /* 관리자에서 저장한 내용(현장·사진)을 홈페이지 데이터에 반영 */
@@ -691,13 +692,14 @@ function landing(){var c=[['a','A','Signature','린앤제이 사이트 구조를
 var app=document.getElementById('app'),timers=[],offs=[];
 function render(){timers.forEach(clearInterval);timers=[];offs.forEach(function(f){f()});offs=[];
  var h=decodeURIComponent((location.hash||'').replace('#','')),parts=h.split('-'),v=parts[0],pg=parts[1]||'home',html;
+ if(!IS_SIAN&&v!=='a'){v='a';pg='home'}
  document.body.className='';
  if(!V[v])html=landing();
  else{var M=V[v];document.body.className='v'+v;
   if(pg==='works')html=M.works(parts[2]);else if(pg==='room'&&M.room)html=M.room(parts[2]||'living');
   else if(pg!=='home'&&pg!=='project'&&pg!=='room'&&M[pg])html=M[pg]();
   else if(P[pg])html=M.project(P[pg]);else html=M.home();
-  html+='<a class="back" href="#home">← 시안 목록</a>'}
+  if(IS_SIAN)html+='<a class="back" href="#home">← 시안 목록</a>'}
  app.innerHTML=html;wire(app);wireZoom(app);wireBA(app);lbClose();loadIG();wireHX(app);wireOver(app);window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
