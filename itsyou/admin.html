@@ -162,6 +162,10 @@ table.t tr:last-child td{border-bottom:0}
 .stat>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .stat b{display:block;font-size:24px}
 .stat span{font-size:12px;color:var(--mut)}
+#tip{position:fixed;z-index:400;background:#111;color:#fff;font-size:12.5px;line-height:1.4;padding:6px 10px;border-radius:7px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+#tip.on{opacity:1;transform:none}
+#tip:after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#111}
+#tip.below:after{bottom:auto;top:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#111}
 #errbox{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:var(--no);color:#fff;padding:10px 16px;border-radius:8px;z-index:300;font-size:13px}
 #pvMobileBtn{display:none}
 @media (max-width:1100px){
@@ -218,7 +222,7 @@ table.t tr:last-child td{border-bottom:0}
   </section>
 </div>
 <div class="savebar hide" id="savebar"><span class="st" id="saveSt">바꾼 내용 없음</span><button class="b" id="undo" disabled><span class="ms">undo</span>되돌리기</button><button class="b pri" id="save" disabled><span class="ms">save</span>저장하기</button></div>
-<div id="toast"></div>
+<div id="toast"></div><div id="tip" role="tooltip"></div>
 <input type="file" id="fileIn" accept="image/*,application/pdf" class="hide">
 
 <script src="extract.js"></script>
@@ -452,7 +456,7 @@ function field(def,obj,onch){
   }
   else if(def.t==='imgs'){
     var arr=Array.isArray(v)?v:(obj[k]=[]);
-    w.innerHTML=lab+'<div class="imgs">'+arr.map(function(u,i){return '<div class="one"><div class="th" style="background-image:url(\''+esc(imgUrl(u))+'\')"></div><div class="op"><button class="ib" data-l="'+i+'" title="앞으로"'+(i?'':' disabled')+'><span class="ms">chevron_left</span></button><button class="ib del" data-d="'+i+'" title="삭제"><span class="ms">delete</span></button><button class="ib" data-r="'+i+'" title="뒤로"'+(i<arr.length-1?'':' disabled')+'><span class="ms">chevron_right</span></button></div></div>';}).join('')+'<button class="addimg" data-add><span class="ms">add_photo_alternate</span>사진 추가</button></div>';
+    w.innerHTML=lab+'<div class="imgs">'+arr.map(function(u,i){return '<div class="one"><div class="th" style="background-image:url(\''+esc(imgUrl(u))+'\')"></div><div class="op"><button class="ib" data-l="'+i+'" title="앞으로 옮기기"'+(i?'':' disabled')+'><span class="ms">chevron_left</span></button><button class="ib del" data-d="'+i+'" title="이 사진 빼기"><span class="ms">delete</span></button><button class="ib" data-r="'+i+'" title="뒤로 옮기기"'+(i<arr.length-1?'':' disabled')+'><span class="ms">chevron_right</span></button></div></div>';}).join('')+'<button class="addimg" data-add><span class="ms">add_photo_alternate</span>사진 추가</button></div>';
     $$('[data-d]',w).forEach(function(b){b.onclick=function(){arr.splice(+b.dataset.d,1);onch();redraw();};});
     $$('[data-l]',w).forEach(function(b){b.onclick=function(){var i=+b.dataset.l;arr.splice(i-1,0,arr.splice(i,1)[0]);onch();redraw();};});
     $$('[data-r]',w).forEach(function(b){b.onclick=function(){var i=+b.dataset.r;arr.splice(i+1,0,arr.splice(i,1)[0]);onch();redraw();};});
@@ -487,7 +491,7 @@ function field(def,obj,onch){
   }
   return w;
 }
-function mv(i,n){return '<button class="ib" data-up="'+i+'" title="위로"'+(i?'':' disabled')+'><span class="ms">arrow_upward</span></button><button class="ib" data-dn="'+i+'" title="아래로"'+(i<n-1?'':' disabled')+'><span class="ms">arrow_downward</span></button><button class="ib del" data-rm="'+i+'" title="삭제"><span class="ms">delete</span></button>';}
+function mv(i,n){return '<button class="ib" data-up="'+i+'" title="위로 한 칸 옮기기"'+(i?'':' disabled')+'><span class="ms">arrow_upward</span></button><button class="ib" data-dn="'+i+'" title="아래로"'+(i<n-1?'':' disabled')+'><span class="ms">arrow_downward</span></button><button class="ib del" data-rm="'+i+'" title="삭제"><span class="ms">delete</span></button>';}
 function bindMv(w,a,onch,direct){
   var sel=function(s){return direct?$$(':scope > .it > .ih '+s,w):$$(s,w);};
   sel('[data-up]').forEach(function(b){b.onclick=function(){var i=+b.dataset.up;a.splice(i-1,0,a.splice(i,1)[0]);onch();redraw();};});
@@ -605,7 +609,7 @@ V.menu=function(b){
   var tree=$('#tree');
   function node(list,i,depth){
     var m=list[i],d=document.createElement('div');d.className='node';
-    d.innerHTML='<div class="nh"><input type="text" value="'+esc(m.label)+'" placeholder="메뉴 이름"><select>'+linkOptions(m.to||'')+'</select><div class="tools">'+mv(i,list.length)+(depth<2?'<button class="ib" data-kid title="하위 메뉴 추가"><span class="ms">subdirectory_arrow_right</span></button>':'')+'</div></div><input type="text" class="'+(/^url:/.test(m.to||'')?'':'hide')+'" style="margin:0 8px 8px;width:calc(100% - 16px);border:1px solid #d5d7dc;border-radius:8px;padding:8px" placeholder="https://" value="'+esc(/^url:/.test(m.to||'')?m.to.slice(4):'')+'">';
+    d.innerHTML='<div class="nh"><input type="text" value="'+esc(m.label)+'" placeholder="메뉴 이름"><select>'+linkOptions(m.to||'')+'</select><div class="tools">'+mv(i,list.length)+(depth<2?'<button class="ib" data-kid title="이 메뉴 아래에 하위 메뉴 추가"><span class="ms">subdirectory_arrow_right</span></button>':'')+'</div></div><input type="text" class="'+(/^url:/.test(m.to||'')?'':'hide')+'" style="margin:0 8px 8px;width:calc(100% - 16px);border:1px solid #d5d7dc;border-radius:8px;padding:8px" placeholder="https://" value="'+esc(/^url:/.test(m.to||'')?m.to.slice(4):'')+'">';
     var inp=$$('input',d),sel=$('select',d);
     inp[0].oninput=function(){m.label=this.value;changed();};
     sel.onchange=function(){if(this.value==='__url'){inp[1].classList.remove('hide');m.to=inp[1].value?'url:'+inp[1].value:'';}else{inp[1].classList.add('hide');m.to=this.value;}changed();redraw();};
@@ -677,7 +681,7 @@ V.page=function(b){
     var def=SECS[s.type]||{n:s.type,f:[]};
     var d=document.createElement('div');d.className='sec'+(s.hidden?' off':'')+(FOCUS===i?' focus':'');
     var sum=s.title||s.label||(s.items&&s.items[0]&&(s.items[0].title||s.items[0].q||s.items[0].big))||(s.slides&&s.slides[0]&&s.slides[0].big)||'';
-    d.innerHTML='<div class="sh"><span class="no">'+(i+1)+'</span><b>'+esc(def.n)+'</b><span class="t">'+esc(String(sum).replace(/\n/g,' '))+'</span><span class="sp">'+(s.hidden?'<span class="chip warn">숨김</span>':'')+'<button class="ib" data-a="up" title="위로"'+(i?'':' disabled')+'><span class="ms">arrow_upward</span></button><button class="ib" data-a="dn" title="아래로"'+(i<P.sections.length-1?'':' disabled')+'><span class="ms">arrow_downward</span></button><button class="ib" data-a="hide" title="'+(s.hidden?'보이기':'숨기기')+'"><span class="ms">'+(s.hidden?'visibility':'visibility_off')+'</span></button><button class="ib" data-a="dup" title="복제"><span class="ms">content_copy</span></button><button class="ib del" data-a="rm" title="삭제"><span class="ms">delete</span></button><span class="ms">'+(FOCUS===i?'expand_less':'expand_more')+'</span></span></div>';
+    d.innerHTML='<div class="sh"><span class="no">'+(i+1)+'</span><b>'+esc(def.n)+'</b><span class="t">'+esc(String(sum).replace(/\n/g,' '))+'</span><span class="sp">'+(s.hidden?'<span class="chip warn">숨김</span>':'')+'<button class="ib" data-a="up" title="이 구역을 위로 옮기기"'+(i?'':' disabled')+'><span class="ms">arrow_upward</span></button><button class="ib" data-a="dn" title="이 구역을 아래로 옮기기"'+(i<P.sections.length-1?'':' disabled')+'><span class="ms">arrow_downward</span></button><button class="ib" data-a="hide" title="'+(s.hidden?'홈페이지에 다시 보이기':'홈페이지에서 숨기기 (지우지 않음)')+'"><span class="ms">'+(s.hidden?'visibility':'visibility_off')+'</span></button><button class="ib" data-a="dup" title="이 구역을 똑같이 하나 더 만들기"><span class="ms">content_copy</span></button><button class="ib del" data-a="rm" title="이 구역 삭제하기"><span class="ms">delete</span></button><span class="ms">'+(FOCUS===i?'expand_less':'expand_more')+'</span></span></div>';
     var sh=$('.sh',d);
     sh.onclick=function(e){var a=e.target.closest('[data-a]');
       if(!a){FOCUS=FOCUS===i?null:i;redraw();pushPreview();return;}
@@ -705,7 +709,7 @@ V.products=function(b){
     var list=ids.filter(function(id){return (DRAFT.products[id].cat||'')===c;});
     if(!c&&!list.length)return;
     h+='<div class="card"><h3><span class="ms">folder</span>'+(c?esc(DRAFT.cats[c].label):'카테고리 없음')+' <small style="font-weight:400;color:#999">'+list.length+'개</small>'+(c?'<span style="margin-left:auto" class="tools"><a class="b sm" href="#cat/'+esc(c)+'">카테고리 고치기</a><button class="b sm del" data-dc="'+esc(c)+'">삭제</button></span>':'')+'</h3>'+
-      (list.length?'<table class="t"><tr><th></th><th>제품</th><th>상태</th><th></th></tr>'+list.map(function(id,i){var p=DRAFT.products[id];return '<tr><td><img class="pthumb" src="'+esc(imgUrl(p.mainImg,200))+'" alt=""></td><td><b>'+esc((p.brand&&p.brand!=='ANY'?p.brand+' ':'')+p.model)+'</b><br><small style="color:#888">'+esc(p.subtitle)+'</small></td><td>'+(p.hidden?'<span class="chip warn">숨김</span>':'<span class="chip on">보임</span>')+'</td><td style="text-align:right;white-space:nowrap"><button class="ib" data-pu="'+esc(id)+'" title="위로"'+(i?'':' disabled')+'><span class="ms">arrow_upward</span></button><button class="ib" data-pd="'+esc(id)+'" title="아래로"'+(i<list.length-1?'':' disabled')+'><span class="ms">arrow_downward</span></button><button class="ib" data-ph="'+esc(id)+'" title="숨기기/보이기"><span class="ms">'+(p.hidden?'visibility':'visibility_off')+'</span></button> <a class="b sm" href="#product/'+esc(id)+'">고치기</a> <button class="b sm del" data-pr="'+esc(id)+'">삭제</button></td></tr>';}).join('')+'</table>':'<p class="hint">아직 제품이 없습니다.</p>')+'</div>';
+      (list.length?'<table class="t"><tr><th></th><th>제품</th><th>상태</th><th></th></tr>'+list.map(function(id,i){var p=DRAFT.products[id];return '<tr><td><img class="pthumb" src="'+esc(imgUrl(p.mainImg,200))+'" alt=""></td><td><b>'+esc((p.brand&&p.brand!=='ANY'?p.brand+' ':'')+p.model)+'</b><br><small style="color:#888">'+esc(p.subtitle)+'</small></td><td>'+(p.hidden?'<span class="chip warn">숨김</span>':'<span class="chip on">보임</span>')+'</td><td style="text-align:right;white-space:nowrap"><button class="ib" data-pu="'+esc(id)+'" title="메뉴·목록에서 위로 옮기기"'+(i?'':' disabled')+'><span class="ms">arrow_upward</span></button><button class="ib" data-pd="'+esc(id)+'" title="메뉴·목록에서 아래로 옮기기"'+(i<list.length-1?'':' disabled')+'><span class="ms">arrow_downward</span></button><button class="ib" data-ph="'+esc(id)+'" title="'+(p.hidden?'홈페이지에 다시 보이기':'홈페이지에서 숨기기 (지우지 않음)')+'"><span class="ms">'+(p.hidden?'visibility':'visibility_off')+'</span></button> <a class="b sm" href="#product/'+esc(id)+'">고치기</a> <button class="b sm del" data-pr="'+esc(id)+'">삭제</button></td></tr>';}).join('')+'</table>':'<p class="hint">아직 제품이 없습니다.</p>')+'</div>';
   });
   b.innerHTML=h;
   function swap(id,dir){var o=DRAFT.order,c=DRAFT.products[id].cat||'',same=o.filter(function(x){return (DRAFT.products[x].cat||'')===c;}),i=same.indexOf(id),j=i+dir;if(j<0||j>=same.length)return;var a=o.indexOf(id),bb=o.indexOf(same[j]);o[a]=same[j];o[bb]=id;changed();redraw();}
@@ -912,6 +916,26 @@ V.pw=function(b){
 V.request=function(b){
   b.innerHTML='<div class="card"><h3>자동수정요청</h3><p class="hint">글·사진·메뉴·제품은 이 관리자에서 직접 고치시면 됩니다. 색·배치·새 기능처럼 직접 못 고치는 것은 여기서 제작사에 요청하세요.</p>'+(REQ_URL?'<a class="b" href="'+esc(REQ_URL)+'" target="_blank" rel="noopener"><span class="ms">open_in_new</span>새 창으로 열기</a></div><iframe id="reqFrame" src="'+esc(REQ_URL)+'" style="width:100%;height:860px;border:1px solid #e3e3e6;border-radius:12px;background:#fff"></iframe>':'<div class="notice warn">접수 화면 주소를 준비 중입니다. 급한 요청은 디엔에이랩스로 연락해 주세요.</div></div>');
 };
+
+/* ====== 버튼 설명 (마우스를 올리면 바로 보여 주기) ====== */
+(function(){
+  var tip=document.getElementById('tip'),cur=null,t=null;
+  function label(el){if(el.hasAttribute('title')){el.setAttribute('data-tip',el.getAttribute('title'));el.removeAttribute('title');}return el.getAttribute('data-tip');}
+  function hide(){clearTimeout(t);tip.classList.remove('on');cur=null;}
+  document.addEventListener('mouseover',function(e){
+    var el=e.target.closest&&e.target.closest('[title],[data-tip]');
+    if(!el||el===cur)return; if(el.tagName==='IFRAME')return;
+    var txt=label(el); if(!txt)return; hide(); cur=el;
+    t=setTimeout(function(){
+      if(cur!==el)return; tip.textContent=txt+(el.disabled?' (지금은 못 움직여요)':'');
+      var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-9,below=y<6;
+      if(below)y=r.bottom+9; tip.classList.toggle('below',below); tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on');
+    },250);
+  });
+  document.addEventListener('mouseout',function(e){if(cur&&(!e.relatedTarget||!cur.contains(e.relatedTarget)))hide();});
+  document.addEventListener('mousedown',hide,true);
+  window.addEventListener('scroll',hide,true);
+})();
 
 /* ====== 시작 ====== */
 if(PRACTICE){$('#practiceNote').classList.remove('hide');$('#pw').placeholder='연습 모드: 비워 두고 [들어가기]';}
