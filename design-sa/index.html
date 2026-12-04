@@ -450,6 +450,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hx-b .hx-chips{bottom:40px}
 @media(max-width:760px){.hx-b .hx-chips{bottom:auto;top:calc(100% - 330px)}}
 @media(max-width:700px){.hx[data-mode="single"] .ht{bottom:100px}.hx-b .hx-chips{top:calc(100% - 300px)}}
+
+/* ===== 시안 A 개편 (2026-12): 큰 로고 → DESIGN SA 글자, 메뉴 상단 투명, 고딕 ===== */
+.a-bar,.a-copy{display:none}
+.a-center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;text-align:center;pointer-events:none}
+.a-center .a-word{position:static;transform:none;width:min(56vw,860px);margin:0 auto;filter:drop-shadow(0 4px 30px rgba(0,0,0,.28))}
+.a-center .a-word img{width:100%;height:auto}
+.a-sub{margin-top:clamp(16px,2.2vw,30px);font-size:clamp(15px,1.3vw,19px);letter-spacing:.06em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.a-dots{bottom:40px}
+.a-hero:before{background:linear-gradient(rgba(0,0,0,.36),rgba(0,0,0,.2) 35%,rgba(0,0,0,.2) 65%,rgba(0,0,0,.32))}
+.a-sub{font-weight:500}
+.a-top{position:fixed;height:72px;background:transparent;color:#fff;transform:none;transition:background .45s,color .45s,box-shadow .45s}
+.a-top:before{content:'';position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgba(0,0,0,.32),transparent);transition:opacity .45s;pointer-events:none}
+.a-top .sm .d{display:none}
+.a-top.scrolled,.a-top.solid{background:rgba(247,245,241,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#1d1f1c;box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.a-top.scrolled:before,.a-top.solid:before{opacity:0}
+.a-top.scrolled .sm .l,.a-top.solid .sm .l{display:none}.a-top.scrolled .sm .d,.a-top.solid .sm .d{display:inline}
+.a-top.solid{position:sticky}
+.a-top nav{font-size:15px;font-weight:500;gap:clamp(16px,2.8vw,44px)}
+.a-top .sm img{height:30px}
+.a-filter{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 20px}
+.a-filter button{padding:9px 18px;min-height:40px;font-size:14px;border:1px solid rgba(0,0,0,.18);border-radius:40px;background:transparent;transition:background .3s,color .3s}
+.a-filter button.on{background:#1d1f1c;color:#fff;border-color:#1d1f1c}
+.tile[hidden]{display:none}
+.va,.va *:not(svg):not(path){font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif!important}
+.va h2.t{font-weight:600;letter-spacing:-.025em}
+.va .a-intro q{font-weight:500;letter-spacing:-.03em}
+.va .ov .nm,.va .pop .row b{font-weight:600;letter-spacing:-.01em}
+.va .facts b{font-weight:700;letter-spacing:-.02em}
+.va .rev .score b{font-weight:300;letter-spacing:-.03em}
+.va .rev blockquote{font-weight:400}
+.va .a-cta h2,.va .pj-head h1{font-weight:600;letter-spacing:-.025em}
+.va .steps b{font-weight:300}
+@media(max-width:760px){.a-center .a-word{width:84vw}.a-top{height:62px}}
 </style>
 </head>
 <body>
@@ -501,21 +534,22 @@ function nextPrev(v,p){var i=ORDER.indexOf(p.id),a=P[ORDER[(i-1+ORDER.length)%OR
 function ohLink(p){return 'https://ohou.se/projects/'+p.oh}
 
 /* ================= A : Signature ================= */
-function aTop(cur,solid){var m=[['about','회사소개'],['works','시공사례'],['contact','상담신청']];return '<header class="a-top wrap'+(solid?' solid':'')+'" id="atop"><a class="sm" href="#a">'+LOGO_L+'</a><nav>'+m.map(function(x){return '<a href="#a-'+x[0]+'"'+(cur===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'<a class="opt" href="'+BLOG+'" target="_blank" rel="noopener">블로그</a><a class="opt" href="#a-insta"'+(cur==='insta'?' class="on"':'')+'>인스타그램</a></nav></header>'}
-function aTile(p){return '<a class="tile" href="#a-'+p.id+'" data-pop="'+p.id+'" data-v="a">'+im(p.cover,p.name)+'<span class="ov"><span class="lg">'+LOGO_L+'</span><span class="nm">'+esc(p.name)+'</span><span class="ln"></span><span class="py">'+p.py+' · '+esc(p.area)+'</span></span></a>'}
+function aTop(cur,solid){var m=[['about','회사소개'],['works','시공사례'],['contact','상담신청']];return '<header class="a-top wrap'+(solid?' solid':'')+'" id="atop"><a class="sm" href="#a"><span class="l">'+LOGO_L+'</span><span class="d">'+LOGO_D+'</span></a><nav>'+m.map(function(x){return '<a href="#a-'+x[0]+'"'+(cur===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'<a class="opt" href="'+BLOG+'" target="_blank" rel="noopener">블로그</a><a class="opt" href="#a-insta"'+(cur==='insta'?' class="on"':'')+'>인스타그램</a></nav></header>'}
+function aFilter(){return '<div class="a-filter" data-filter>'+[['all','전체'],['30','30평대'],['40','40평대']].map(function(x,i){return '<button data-f="'+x[0]+'"'+(i?'':' class="on"')+'>'+x[1]+'</button>'}).join('')+'</div>'}
+function aTile(p){return '<a class="tile" data-band="'+band(p.n)+'" href="#a-'+p.id+'" data-pop="'+p.id+'" data-v="a">'+im(p.cover,p.name)+'<span class="ov"><span class="lg">'+LOGO_L+'</span><span class="nm">'+esc(p.name)+'</span><span class="ln"></span><span class="py">'+p.py+' · '+esc(p.area)+'</span></span></a>'}
 function aFacts(){return '<div class="facts"><div><b>2006 —</b><span>마포 망원동에서 시작<br>(사업자등록 2006.05)</span></div><div><b>★ 4.9</b><span>오늘의집 계약자 리뷰 15건<br>(2026년 11월 기준)</span></div><div><b>52건</b><span>오늘의집 포트폴리오<br>(2026년 11월 기준)</span></div><div><b>서울 서북권</b><span>마포 · 은평 · 서대문<br>영등포 · 강서 아파트</span></div></div>'}
 function aReviews(){return '<section class="wrap sec"><div class="eyebrow">Reviews</div><h2 class="t">고객의 소리</h2><div class="rev"><div class="score"><b>4.9</b><span>오늘의집 계약자 리뷰 15건 · 2026년 11월 기준</span><div class="chips">'+CHIPS.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div></div><div><blockquote>“'+REV_Q+'”</blockquote><cite>오늘의집 계약자 리뷰 중에서</cite></div></div></section>'}
 var V={};
 V.a={
  home:function(){var hs=['mw05',['bl01','bl13','mi03'],'bl09','ds07',['ur05','sr14','uj06'],'mi15'];
-  return '<section class="a-hero" data-slides>'+hs.map(function(k,i){return '<div class="sl'+(i?'':' cur')+(typeof k==='string'?'':' trio')+'">'+(typeof k==='string'?im(k,'디자인SA 시공 현장',null,i<2):k.map(function(x){return im(x,'디자인SA 시공 현장',null,i<2)}).join(''))+'</div>'}).join('')+'<h1 class="a-word">'+LOGO_L+'</h1><div class="a-copy"><p>내 집이라는 마음으로, 실력으로 보답합니다.</p></div><div class="a-dots">'+hs.map(function(k,i){return '<button aria-label="'+(i+1)+'번째 사진"'+(i?'':' class="on"')+'></button>'}).join('')+'</div><div class="a-bar wrap"><a class="sm" href="#a">'+LOGO_L+'</a><nav><a href="#a-about">회사소개</a><a href="#a-works">시공사례</a><a href="#a-contact">상담신청</a><a href="'+BLOG+'" target="_blank" rel="noopener">블로그</a><a href="#a-insta">인스타그램</a></nav><a class="rt" href="#a-contact">상담 문의 <i></i></a></div></section>'+aTop('')+
+  return '<section class="a-hero" data-slides>'+hs.map(function(k,i){return '<div class="sl'+(i?'':' cur')+(typeof k==='string'?'':' trio')+'">'+(typeof k==='string'?im(k,'디자인SA 시공 현장',null,i<2):k.map(function(x){return im(x,'디자인SA 시공 현장',null,i<2)}).join(''))+'</div>'}).join('')+'<div class="a-center"><h1 class="a-word"><img src="img/word-light.png" alt="DESIGN SA" width="1849" height="188"></h1><p class="a-sub">내 집이라는 마음으로, 실력으로 보답합니다.</p></div><div class="a-dots">'+hs.map(function(k,i){return '<button aria-label="'+(i+1)+'번째 사진"'+(i?'':' class="on"')+'></button>'}).join('')+'</div></section>'+aTop('')+
   '<section class="wrap sec a-intro"><div class="eyebrow">DESIGN SA · INTERIOR STUDIO</div><q style="margin-top:22px">“꼭 필요한 곳에, 정확하게.”</q><p>2006년부터 서울 마포 망원동에서 아파트 인테리어를 해 왔습니다.<br>화려함보다 오래 살기 편한 구조와 마감을 먼저 생각합니다.</p></section>'+
-  '<section class="wrap sec"><div class="a-head"><div><div class="eyebrow">Works</div><h2 class="t" style="margin-bottom:0">시공 사례</h2></div><a class="more" href="#a-works">ALL WORKS</a></div><div class="grid" style="margin-top:30px">'+ORDER.slice(0,6).map(function(id){return aTile(P[id])}).join('')+'</div></section>'+
+  '<section class="wrap sec"><div class="a-head"><div><div class="eyebrow">Works</div><h2 class="t" style="margin-bottom:0">시공 사례</h2></div><a class="more" href="#a-works">ALL WORKS</a></div>'+aFilter()+'<div class="grid" data-list>'+ORDER.slice(0,6).map(function(id){return aTile(P[id])}).join('')+'</div></section>'+
   '<section class="wrap sec"><div class="eyebrow">Lighting</div><h2 class="t">조명 하나로 달라지는 집</h2><div class="lights">'+LIGHT.map(function(l){return lt(l,l[2])}).join('')+'</div><p class="strip-hint" style="margin-top:12px">사진에 마우스를 올리면(휴대폰은 꾹 누르면) 조명이 켜집니다. 전구 버튼으로 켠 채로 둘 수 있습니다.</p></section>'+
   '<section class="wrap sec"><div class="a-about"><div><div class="eyebrow">About</div><h2 class="t">과한 비용 대신,<br>오래 쓰는 마감에.</h2><p style="opacity:.75">디자인SA는 서울 서북권 아파트를 중심으로 전체 리모델링을 주로 합니다. 원하는 분위기와 현실적인 예산 사이에서 무엇을 남기고 무엇을 바꿀지 먼저 정리해 드립니다.</p><div style="margin-top:34px">'+aFacts()+'</div></div>'+im('mw12','망원 동원데자뷰 주방')+'</div></section>'+
   '<section class="wrap sec"><div class="eyebrow">Process</div><h2 class="t">진행 절차</h2>'+stepsA()+'</section>'+aReviews()+
   '<section class="a-cta">'+im('mi01','')+'<div><h2>우리 집도 이렇게 바뀔 수 있을까요?</h2><a class="btn" href="#a-contact">상담 신청</a></div></section>'+foot(true)},
- works:function(){return aTop('works',true)+'<section class="wrap sec" style="padding-top:60px"><div class="eyebrow">Works</div><h2 class="t">시공 사례</h2><div class="grid">'+ORDER.map(function(id){return aTile(P[id])}).join('')+'</div><p class="strip-hint" style="margin-top:18px">오늘의집에 올린 포트폴리오 52건 중 8곳을 먼저 담았습니다. 나머지 현장은 구축 때 함께 옮깁니다.</p></section>'+foot(true)},
+ works:function(){return aTop('works',true)+'<section class="wrap sec" style="padding-top:60px"><div class="eyebrow">Works</div><h2 class="t">시공 사례</h2>'+aFilter()+'<div class="grid" data-list>'+ORDER.map(function(id){return aTile(P[id])}).join('')+'</div><p class="strip-hint" style="margin-top:18px">오늘의집에 올린 포트폴리오 52건 중 8곳을 먼저 담았습니다. 나머지 현장은 구축 때 함께 옮깁니다.</p></section>'+foot(true)},
  about:function(){return aTop('about',true)+'<section class="wrap sec" style="padding-top:60px"><div class="a-about"><div><div class="eyebrow">About</div><h2 class="t">내 집이라는 마음으로,<br>실력으로 보답합니다.</h2><p style="opacity:.75">디자인SA는 2006년 마포 망원동에서 시작한 인테리어 스튜디오입니다. 인테리어 시공과 가구, 디자인 설계를 함께 하며, 서울 서북권 아파트의 전체 리모델링을 주로 합니다.</p><p style="opacity:.75;margin-top:14px">대표 김형준 · <span class="blank">[경력 · 자격 · 소개 한 줄]</span></p></div>'+im('ds09','당산 동부센트레빌 주방')+'</div></section><section class="wrap sec">'+aFacts()+'</section><section class="wrap sec"><div class="eyebrow">Process</div><h2 class="t">진행 절차</h2>'+stepsA()+'</section>'+aReviews()+'<div style="height:100px"></div>'+foot(true)},
  contact:function(){return aTop('contact',true)+'<section class="wrap sec" style="padding-top:60px"><div class="eyebrow">Contact</div><h2 class="t">상담 신청</h2><p style="opacity:.7;margin:-10px 0 30px">전화 <a href="tel:023350086"><b>'+TEL+'</b></a> · 휴대폰 <a href="tel:01032520086"><b>'+PHONE+'</b></a> · 서울 마포구 월드컵로29길 27, 1층</p>'+form()+'</section>'+foot(true)},
  project:function(p){var g=p.all.filter(function(k){return k!==p.hero});var lp=LIGHT.filter(function(l){return l[0].slice(0,2)===p.id});
@@ -600,8 +634,8 @@ function wire(root){
   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var p=!el.classList.contains('pin');el.classList.toggle('pin',p);b.setAttribute('aria-pressed',p);if(!p){el.classList.remove('on');block=true}})});
  root.querySelectorAll('[data-pop]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openPop(a.dataset.v,P[a.dataset.pop])})});
  var sl=root.querySelector('[data-slides]');if(sl){var ss=sl.querySelectorAll('.sl'),ds=sl.querySelectorAll('.a-dots button'),c=0;function go(n){ss[c].classList.remove('cur');ds[c].classList.remove('on');c=(n+ss.length)%ss.length;ss[c].classList.add('cur');ds[c].classList.add('on')}ds.forEach(function(d,i){d.addEventListener('click',function(){go(i)})});if(!RM)timers.push(setInterval(function(){go(c+1)},6000));
-  var tp=root.querySelector('#atop');if(tp){var f=function(){tp.classList.toggle('show',window.scrollY>sl.offsetHeight-80)};window.addEventListener('scroll',f,{passive:true});offs.push(function(){window.removeEventListener('scroll',f)});f()}}
- var fl=root.querySelector('[data-filter]');if(fl){var list=root.querySelector('[data-list]');function ap(f){fl.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.f===f)});list.querySelectorAll('.b-card').forEach(function(cd){cd.hidden=!(f==='all'||cd.dataset.band===f)})}fl.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ap(b.dataset.f)})});ap((fl.querySelector('.on')||{}).dataset?fl.querySelector('.on').dataset.f:'all')}
+  var tp=root.querySelector('#atop');if(tp){var f=function(){tp.classList.toggle('scrolled',window.scrollY>40)};window.addEventListener('scroll',f,{passive:true});offs.push(function(){window.removeEventListener('scroll',f)});f()}}
+ var fl=root.querySelector('[data-filter]');if(fl){var list=root.querySelector('[data-list]');function ap(f){fl.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.f===f)});list.querySelectorAll('[data-band]').forEach(function(cd){cd.hidden=!(f==='all'||cd.dataset.band===f)})}fl.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ap(b.dataset.f)})});ap((fl.querySelector('.on')||{}).dataset?fl.querySelector('.on').dataset.f:'all')}
 }
 
 /* ---- 현장 상세: 사진을 누르면 크게 보기, 좌우 화살표·밀어서 다음 사진, 사진을 누르면 닫힘 ---- */
