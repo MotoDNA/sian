@@ -483,6 +483,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .va .a-cta h2,.va .pj-head h1{font-weight:600;letter-spacing:-.025em}
 .va .steps b{font-weight:300}
 @media(max-width:760px){.a-center .a-word{width:84vw}.a-top{height:62px}}
+
+/* 시안 목록: 선택된 A를 크게, 나머지는 작게 */
+.pick-label{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:40px}
+.pick-label span{font-size:clamp(22px,2.4vw,32px);font-weight:700;color:#fff}
+.pick-label em{font-style:normal;font-size:14px;font-weight:600;color:#0f1f19;background:#e8b86a;border-radius:30px;padding:6px 14px}
+.card.feat{margin-top:18px;display:grid;grid-template-columns:1.6fr 1fr}
+.card.feat .ph{aspect-ratio:16/10}
+.card.feat .tx{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
+.card.feat h2{font-size:clamp(26px,2.6vw,38px)}
+.card.feat p{font-size:15px}
+@media(max-width:800px){.card.feat{grid-template-columns:1fr}}
+.others{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.others .ot{font-size:12px;letter-spacing:.14em;opacity:.55;margin-right:4px;width:100%}
+.card.mini{flex-direction:row;align-items:center;width:260px;opacity:.75}
+.card.mini:hover{opacity:1}
+.card.mini .ph{width:90px;aspect-ratio:1/1;flex:0 0 auto}
+.card.mini .tx{padding:10px 14px}
+.card.mini h2{font-size:15px}
+.card.mini h2 small{font-size:10px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -602,8 +621,8 @@ V.c={
 };
 
 /* ================= landing ================= */
-function landing(){var c=[['a','A','Signature','린앤제이 사이트 구조 그대로, 첫 화면은 큰 현장 사진 위에 디자인SA 로고를 크게 올리고 아래에 어두운 메뉴 띠를 둔 고급형 구성입니다.','mw05'],['b','B','Practical Home','“우리 집 평형부터.” 30평대·40평대로 사례를 바로 고르고, 전화·문자 버튼이 늘 보이는 실용형 구성입니다.','uj09'],['c','C','Room by Room','거실·주방·현관·욕실·방, 공간별로 여러 현장을 나란히 비교해 보는 구성입니다. 굵은 고딕 글씨의 깔끔한 화면.','mw12']];
- return '<div class="land"><div class="lg">'+LOGO_L+'</div><h1>디자인SA 홈페이지 시안</h1><p class="sub">오늘의집에 올리신 현장 사진으로 세 가지 방향을 만들었습니다. 카드를 눌러 각 시안의 첫 화면부터 시공사례·현장 상세·상담 페이지까지 직접 둘러보세요.</p><div class="cards">'+c.map(function(x){return '<a class="card" href="#'+x[0]+'"><div class="ph">'+im(x[4],'')+'<b>시안 '+x[1]+'</b></div><div class="tx"><h2><small>DRAFT '+x[1]+'</small>'+x[2]+'</h2><p>'+x[3]+'</p><div class="go">시안 '+x[1]+' 보기 →</div></div></a>'}).join('')+'</div><div class="howto"><div><b>조명 사진</b><br>시안 A의 조명 사진은 마우스를 올리거나 꾹 누르면 불이 켜집니다.</div><div><b>노란 칸</b><br>[공사 기간]처럼 노란 칸은 대표님께 받아 채울 내용입니다.</div><div><b>돌아가기</b><br>왼쪽 아래 “← 시안 목록”을 누르면 이 화면으로 돌아옵니다.</div></div><p class="lfoot">시안 제작 DNA LABS · 사진 출처: 디자인SA 오늘의집 포트폴리오 · 시안은 검색에 노출되지 않습니다.</p></div>'}
+function landing(){var c=[['a','A','Signature','린앤제이 사이트 구조를 바탕으로, 첫 화면은 큰 현장 사진 위에 DESIGN SA 글자와 투명한 상단 메뉴를 둔 구성입니다. 시공사례는 평형별로 골라 볼 수 있습니다.','mw05'],['b','B','Practical Home','“우리 집 평형부터.” 30평대·40평대로 사례를 바로 고르고, 전화·문자 버튼이 늘 보이는 실용형 구성입니다.','uj09'],['c','C','Room by Room','거실·주방·현관·욕실·방, 공간별로 여러 현장을 나란히 비교해 보는 구성입니다. 굵은 고딕 글씨의 깔끔한 화면.','mw12']];
+ return '<div class="land"><div class="lg">'+LOGO_L+'</div><h1>디자인SA 홈페이지 시안</h1><p class="sub">오늘의집에 올리신 현장 사진으로 세 가지 방향을 만들었습니다. 카드를 눌러 각 시안의 첫 화면부터 시공사례·현장 상세·상담 페이지까지 직접 둘러보세요.</p><div class="pick-label"><span>시안 A 선택</span><em>초안 작업중입니다</em></div><a class="card feat" href="#a"><div class="ph">'+im('mw05','',null,true)+'<b>시안 A · 선택</b></div><div class="tx"><h2><small>DRAFT A</small>'+c[0][2]+'</h2><p>'+c[0][3]+'</p><div class="go">시안 A 보기 →</div></div></a><div class="others"><div class="ot">다른 시안</div>'+c.slice(1).map(function(x){return '<a class="card mini" href="#'+x[0]+'"><div class="ph">'+im(x[4],'')+'</div><div class="tx"><h2><small>DRAFT '+x[1]+'</small>'+x[2]+'</h2></div></a>'}).join('')+'</div><div class="howto"><div><b>조명 사진</b><br>시안 A의 조명 사진은 마우스를 올리거나 꾹 누르면 불이 켜집니다.</div><div><b>노란 칸</b><br>[공사 기간]처럼 노란 칸은 대표님께 받아 채울 내용입니다.</div><div><b>돌아가기</b><br>왼쪽 아래 “← 시안 목록”을 누르면 이 화면으로 돌아옵니다.</div></div><p class="lfoot">시안 제작 DNA LABS · 사진 출처: 디자인SA 오늘의집 포트폴리오 · 시안은 검색에 노출되지 않습니다.</p></div>'}
 
 /* ================= router ================= */
 var app=document.getElementById('app'),timers=[],offs=[];
