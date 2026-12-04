@@ -33,6 +33,11 @@ html.cwait #app{visibility:hidden}
 .mega a:hover{color:var(--acc)}
 .mega .sub{padding-left:10px;border-left:2px solid #eee;margin:2px 0 8px}
 .mega .sub a{font-size:13px;color:#666;padding:3px 0}
+.mega .sub a{position:relative;transition:color .15s,padding-left .15s}
+.mega .sub a:hover{color:var(--acc);padding-left:6px}
+.mega .sub a:hover:before{content:'';position:absolute;left:-12px;top:4px;bottom:4px;width:2px;background:var(--acc)}
+.mega .grp:hover{color:var(--acc)}
+.mnav details a:hover,.mnav details .sub a:hover{color:var(--acc)}
 .mega .grp{font-weight:600;color:#222}
 /* 모바일 메뉴 */
 .mnav{position:fixed;inset:0;background:#fff;color:var(--ink);z-index:60;transform:translateX(100%);transition:transform .3s;overflow:auto;padding:22px 24px 60px}
