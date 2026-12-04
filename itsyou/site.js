@@ -114,7 +114,8 @@
   }
   R.heroVideo = function (s) {
     var id = ytId(s.video), sl = s.slides || [];
-    return '<section class="hv" style="background-image:url(\'' + esc(img(s.img, 2400)) + '\')">' +
+    var bg = id ? 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg' : img(s.img, 2400);
+    return '<section class="hv" style="background-image:url(\'' + esc(bg) + '\')' + (id && s.img ? ',url(\'' + esc(img(s.img, 2400)) + '\')' : '') + '">' +
       (id ? '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&rel=0&vq=hd720&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" id="hvYt" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="소개 영상"></iframe>' : '') +
       '<div class="slides">' + sl.map(function (x, i) {
         return '<div class="sl' + (i ? '' : ' on') + '"><div class="wrap">' + (x.small || x.text ? '<small>' + esc(x.small || '') + (x.small && x.text ? ' ' : '') + esc(x.text || '') + '</small>' : '') +
@@ -322,11 +323,11 @@
     // 메인 영상: 유튜브 재생 버튼이 보이는 처음 몇 초는 가리고, 실제로 재생되고 나서 보여 준다
     var yt = $('#hvYt');
     if (yt) {
-      var shown = false, show = function () { if (shown) return; shown = true; setTimeout(function () { yt.classList.add('on'); }, 1200); };
+      var shown = false, show = function () { if (shown) return; shown = true; setTimeout(function () { yt.classList.add('on'); }, 3500); };
       var hook = function () { try { new YT.Player('hvYt', { events: { onStateChange: function (e) { if (e.data === 1) show(); } } }); } catch (x) {} };
       if (window.YT && YT.Player) hook();
       else { window.onYouTubeIframeAPIReady = hook; if (!document.getElementById('ytApi')) { var sc = document.createElement('script'); sc.id = 'ytApi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); } }
-      setTimeout(show, 6000); // 신호가 안 오면 6초 뒤에라도 보여 줌
+      setTimeout(show, 7000); // 신호가 안 오면 조금 뒤에라도 보여 줌
     }
     // 자주 묻는 질문 분류
     $$('.chips').forEach(function (ch) { $$('button', ch).forEach(function (b) { b.onclick = function () { $$('button', ch).forEach(function (x) { x.classList.toggle('on', x === b); }); $$('details', ch.nextElementSibling).forEach(function (d) { d.style.display = !b.dataset.g || d.dataset.g === b.dataset.g ? '' : 'none'; }); }; }); });
