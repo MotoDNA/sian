@@ -122,6 +122,16 @@ header.nav.fl.hid{transform:translateY(-100%)}
 .show .acts a.out{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.show{grid-template-columns:minmax(0,1fr)}}
 .lit .note{margin:-6px 0 22px}
+.bz-sec .note{margin:-6px 0 22px}
+.bz{position:relative;aspect-ratio:2800/1868;overflow:hidden;background:#ddd8cf;touch-action:pan-y;cursor:grab}
+.bz img,.bz canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 52%;display:block}
+.bz.ready img{visibility:hidden}
+.bz-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font-size:13px;color:#33352c;pointer-events:none;transition:opacity .6s}
+.bz-hint i{width:22px;height:10px;border-radius:10px;border:1.5px solid #5E6349;position:relative}
+.bz-hint i::after{content:"";position:absolute;top:1px;left:2px;width:5px;height:5px;border-radius:50%;background:#5E6349;animation:bzh 1.6s ease-in-out infinite}
+@keyframes bzh{50%{left:12px}}
+.bz.touched .bz-hint{opacity:0}
+@media(max-width:760px){.bz{aspect-ratio:4/5}}
 .lt-big{aspect-ratio:16/9;max-height:82vh;width:100%}
 .lt.lock img+img{opacity:1}
 .bulb{position:absolute;left:16px;bottom:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#262626;cursor:pointer;transition:background .3s,box-shadow .3s}
@@ -612,6 +622,8 @@ const rvTeaser=v=>{const L=RVQ.map(id=>SAMPLE.find(x=>x.id===id));return `<secti
 const showroom=v=>`<section class="wrap"><h2>Showroom</h2><div class="show"><div><span class="badge">100% 예약제</span><p class="lead">쇼룸은 <b>예약하신 분만</b> 방문하실 수 있습니다.</p><p class="note" style="margin:0">한 팀씩 충분한 시간을 들여 원단의 질감과 색, 가구의 비례를 직접 보고 만지며 상담할 수 있도록 100% 예약제로 운영합니다. 방문 전 꼭 예약해 주세요.</p></div>
 <div><dl><dt>위치</dt><dd>경기도 ${ADDR} (야당역 3번 출구 도보 6분)</dd><dt>운영 시간</dt><dd>오전 11시 – 오후 7시 · 연중무휴 (예약 필수)<small class="away">외부 업무가 잦아 부재중일 경우가 있습니다.<br>반드시 방문 예약 후 방문해 주세요.</small></dd><dt>예약 방법</dt><dd>전화 ${TEL} · 네이버 예약 · 상담 신청</dd><dt>주차</dt><dd>쇼룸 앞 주차 가능</dd></dl>
 <div class="acts"><a class="btn cta" href="#${v}-contact">방문 예약하기</a><a class="out" href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버 예약 ↗</a><a class="out" href="tel:01033065975">전화 예약 ↗</a></div></div></div></section>`;
+const breeze=()=>`<section class="wrap bz-sec"><h2>Breeze</h2><p class="note">한스앤데코의 쉬어 커튼은 바람 한 줄기에도 부드럽게 흔들립니다. 사진 속 커튼 위로 마우스를 움직이거나, 휴대폰에서는 손가락으로 쓸어 보세요.</p>
+<div class="bz" data-bz><canvas aria-hidden="true"></canvas><img src="img/h1.jpg" alt="쉬어 커튼이 드리운 거실" loading="lazy" decoding="async"><span class="bz-hint"><i></i>커튼 위로 움직여 보세요</span></div></section>`;
 const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">빛은 소재의 질감과 공간의 깊이를 드러내는 마지막 마감재입니다. 전구 버튼을 누르거나, PC에서는 사진에 마우스를 올리고 휴대폰에서는 0.5초 꾹 눌러 같은 공간의 낮과 밤을 비교해 보세요.</p>
 <figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="img/${LIT[0][0]}.jpg" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="img/${LIT[0][1]}.jpg" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
 <div class="lit-th">${LIT.map((x,i)=>`<button type="button" data-litpick="${i}" aria-pressed="${i?'false':'true'}" aria-label="${x[2]} 보기"><img src="img/${x[1]}.jpg" alt="" loading="lazy"></button>`).join('')}</div></section>`;
@@ -622,7 +634,7 @@ const A={
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
  <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>공간을 넘어, 삶의 감각을 설계합니다<br>Interior &amp; Space Consulting · 파주 쇼룸</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  </div></div>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('a')}${rvTeaser('a')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${breeze()}${lit()}${showroom('a')}${rvTeaser('a')}
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">소재의 깊이와 빛의 여운,<br>취향이 머무는 공간</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
@@ -639,7 +651,7 @@ const B={
  nav2(){return `<div style="position:relative;height:88px">${this.nav()}</div>`},
  home(){return `<div class="hero">${this.nav()}${im('n38','월넛 침실 간접조명',false)}${im('n09','카멜 가죽 소파 거실',false)}<img class="x3" src="img/n07.jpg" alt="오크 & 마블 키친">
  <div class="cap enter"><h1>공간을 넘어,<br>삶의 감각을 설계합니다</h1><p>커튼·블라인드 · 가구·홈데코 · 인테리어 컨설팅 · 파주 쇼룸</p><a class="btn cta" href="#b-contact">${CTA}</a></div></div>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('b')}${rvTeaser('b')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${breeze()}${lit()}${showroom('b')}${rvTeaser('b')}
  <section class="wrap" style="background:#1c1916"><h2>한스앤데코</h2>${aboutTxt}<div style="margin-top:28px">${facts}</div></section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap" style="text-align:center"><h2>상담 신청</h2><p style="margin:0 auto 22px;max-width:520px">창 사진 한 장과 좋아하는 분위기 하나면 충분합니다. 나머지는 한스앤데코가 함께 설계합니다.</p><a class="btn cta" href="#b-contact">${CTA}</a></section>`+foot},
@@ -657,7 +669,7 @@ const C={
  <div><a class="btn cta" href="#c-contact">${CTA}</a></div></div>
  <div class="stage">${ORDER.map((id,i)=>`<img src="img/${P[id].cover}.jpg" alt="${P[id].name}" data-st="${id}" class="${i?'':'on'}" ${i>2?'loading="lazy"':''}>`).join('')}</div></div>
  <section class="wrap"><div class="two"><h2>한스앤데코</h2><div>${aboutTxt}</div></div><div style="margin-top:36px">${facts}</div></section>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('c')}${rvTeaser('c')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${breeze()}${lit()}${showroom('c')}${rvTeaser('c')}
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><div class="two"><h2 style="margin:0">상담 신청</h2><div><p style="margin:0 0 20px">창 사진 한 장과 좋아하는 분위기 하나면 충분합니다. ${TEL} · 인스타그램 메시지로도 상담할 수 있습니다.</p><a class="btn cta" href="#c-contact">${CTA}</a></div></div></section>`+foot},
  works(){return this.nav()+`<section class="wrap"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
@@ -673,7 +685,7 @@ const D={
  home(){return `<div class="hero">${this.nav()}<div class="ks" data-ks>${['h1','h2','h3','n38'].map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 작업 공간 ${i+1}" class="${i?'':'on'}"${i?' loading="lazy"':''} decoding="async">`).join('')}</div>
  <div class="cap enter"><h1>공간을 넘어,<br>삶의 감각을 설계합니다</h1><p>Interior &amp; Space Consulting · 파주 쇼룸</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">HANS &amp; DECO · Interior &amp; Space Consulting</p></section>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('d')}${rvTeaser('d')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${breeze()}${lit()}${showroom('d')}${rvTeaser('d')}
  <section class="wrap white"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap"><h2>상담 신청</h2>${form('d')}</section>`+foot},
  works(){return this.nav(1)+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2><div class="mas">${ORDER.flatMap(id=>P[id].g.slice(0,3).map(k=>`<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`)).join('')}</div>${tmpNote}</section>`+foot},
@@ -704,7 +716,41 @@ lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.getElementById('lblink').addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')showLb(lbIdx-1);else if(e.key==='ArrowRight')showLb(lbIdx+1)});
 
+function wireBreeze(box){
+ const cv=box.querySelector('canvas'),img=box.querySelector('img'),ctx=cv.getContext('2d');
+ const R={x0:.252,x1:.671,y0:.372,y1:.672},FX=.46,FY=.52,COL=3;let W,H,dpr,sc,ox,oy,src,N,d,v,run=false,vis=false,last=null,raf,t0=performance.now(),energy=1;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function layout(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const iw=img.naturalWidth,ih=img.naturalHeight;sc=Math.max(W/iw,H/ih);ox=(W-iw*sc)*FX;oy=(H-ih*sc)*FY;
+  src=document.createElement('canvas');src.width=Math.round(iw*sc*dpr);src.height=Math.round(ih*sc*dpr);src.getContext('2d').drawImage(img,0,0,src.width,src.height);
+  N=Math.max(8,Math.round((R.x1-R.x0)*iw*sc/COL));d=new Float32Array(N);v=new Float32Array(N);draw(0)}
+ function draw(tm){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(src,ox*dpr,oy*dpr);
+  const iw=src.width,ih=src.height,rx=R.x0*iw,ry=R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1400)*.6;
+  for(let i=0;i<N;i++){const e=Math.sin(Math.PI*(i+.5)/N),pleat=Math.sin(i*.9+tm/500)*.35,off=(d[i]+(amb+pleat)*e)*dpr;
+   if(Math.abs(off)<.05)continue;const k=off/rh;
+   ctx.setTransform(1,0,k,1,ox*dpr-k*(oy*dpr+ry),oy*dpr);ctx.drawImage(src,rx+i*cw,ry,cw+.6,rh,rx+i*cw,ry,cw+.6,rh)}
+  ctx.setTransform(1,0,0,1,0,0)}
+ function step(tm){if(!vis){run=false;return}
+  energy=0;for(let i=0;i<N;i++){const l=d[i-1]??0,r=d[i+1]??0;v[i]+=(-d[i]*.035+(l+r-2*d[i])*.18);v[i]*=.94;}
+  for(let i=0;i<N;i++){d[i]+=v[i];energy+=Math.abs(v[i])+Math.abs(d[i])*.02}
+  draw(tm);raf=requestAnimationFrame(step)}
+ function start(){if(!run&&vis){run=true;raf=requestAnimationFrame(step)}}
+ function poke(cx,cy){const b=box.getBoundingClientRect(),x=(cx-b.left-ox)/sc/img.naturalWidth,y=(cy-b.top-oy)/sc/img.naturalHeight;
+  const p={x,y,t:performance.now()};if(last&&p.t-last.t<120){const vx=(cx-last.cx)/Math.max(8,p.t-last.t)*16;
+   if(x>R.x0-.04&&x<R.x1+.04&&y>R.y0-.05&&y<R.y1+.05){const c=(x-R.x0)/(R.x1-R.x0)*N,w=N*.07;
+    for(let i=Math.max(0,Math.floor(c-3*w));i<Math.min(N,Math.ceil(c+3*w));i++){const g=Math.exp(-((i-c)**2)/(2*w*w));v[i]+=Math.max(-9,Math.min(9,vx))*g*.6*Math.sin(Math.PI*(i+.5)/N)}
+    box.classList.add('touched');start()}}
+  last={...p,cx}}
+ box.addEventListener('pointermove',e=>poke(e.clientX,e.clientY));
+ box.addEventListener('touchmove',e=>{const t=e.touches[0];poke(t.clientX,t.clientY)},{passive:true});
+ box.addEventListener('pointerleave',()=>last=null);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)start()}).observe(box);
+ const go=()=>{img.decode().catch(()=>{}).then(()=>{if(!img.naturalWidth)return;layout();box.classList.add('ready');start()})};
+ img.loading='eager';if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});
+ let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(img.naturalWidth&&box.clientWidth&&Math.abs(box.clientWidth-W)>2)layout()},120)}).observe(box);
+}
 function wire(r){
+ r.querySelectorAll('[data-bz]').forEach(wireBreeze);
  wireReviews(r);
  r.querySelectorAll('[data-nmap]').forEach(wireMap);
  r.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();r.querySelector('#dir').scrollIntoView({behavior:'smooth'})});
