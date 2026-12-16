@@ -306,6 +306,20 @@ header.nav .wm img{height:56px!important;width:56px!important;display:block;filt
 /* 리뷰 */
 .rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);padding:28px 0;border-block:1px solid var(--line);margin:28px 0 22px;align-items:center}
 @media(max-width:760px){.rv-top{grid-template-columns:minmax(0,1fr)}}
+.nvb{color:#03a94d!important;border-color:#03c75a!important;font-weight:600}
+.rv .tx{white-space:pre-line}
+.rv .tx.clip{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv .more{justify-self:start;border:0;background:none;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:32px}
+.rvq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.rvq article{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px;align-content:start}
+.rvq p{margin:0;font-size:15px;line-height:1.75}
+.rvq .who{font-size:13px;color:var(--mute)}
+.rvq-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.rvq-h h2{margin:0}
+.rvq-kw{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 26px}
+.rvq-kw span{font-size:13px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.rvq-kw b{color:var(--acc);margin-left:4px}.vb .rvq-kw b{color:#c3c8b2}
+@media(max-width:860px){.rvq{grid-template-columns:minmax(0,1fr)}}
 .rv-score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .rv-score b{font-size:clamp(44px,5vw,64px);line-height:1;font-weight:600}
 .rv-score small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
@@ -440,13 +454,9 @@ const projectBody=(v,id)=>{const p=P[id];const g=p.g.map((k,i)=>`<div class="${L
 // ---------- 리뷰 ----------
 const KINDS=['커튼 · 블라인드','홈스타일링','인테리어 컨설팅','침구 · 가구'];
 const HOMES=['아파트','빌라','단독주택','오피스텔','상업공간'];
-const TAGS=['상담이 꼼꼼해요','제안이 센스 있어요','마감이 깔끔해요','일정을 잘 지켜요','가격이 합리적이에요','사후 관리가 좋아요'];
-const SAMPLE=[
- {id:'s1',name:'김지연',rating:5,kind:'커튼 · 블라인드',size:'34평',home:'아파트',tags:['상담이 꼼꼼해요','마감이 깔끔해요','제안이 센스 있어요'],text:'거실 창이 커서 커튼 고르기가 막막했는데, 쇼룸에서 원단을 직접 대 보면서 쉬어와 암막을 같이 추천해 주셨어요.\n설치 후 낮에는 빛이 부드럽게 들어오고, 밤에는 간접조명이랑 잘 어울려서 만족합니다.',photos:['n09','n11'],date:'2026-11-28'},
- {id:'s2',name:'박민수',rating:5,kind:'홈스타일링',size:'45평',home:'아파트',tags:['제안이 센스 있어요','일정을 잘 지켜요'],text:'입주 날짜가 정해져 있어서 걱정했는데 일정에 맞춰 침구, 커튼, 소품까지 한 번에 정리해 주셨습니다. 호텔 같은 침실이 되었어요.',photos:['n21','n23','n19'],date:'2026-11-12'},
- {id:'s3',name:'이수진',rating:4,kind:'인테리어 컨설팅',size:'25평',home:'아파트',tags:['상담이 꼼꼼해요','가격이 합리적이에요'],text:'작은 집이라 가구 배치가 고민이었는데 월넛 가구와 선반 위치를 도면으로 정리해 주셔서 공간이 훨씬 넓어 보여요.',photos:['n30'],date:'2026-10-30'},
- {id:'s4',name:'최현우',rating:5,kind:'침구 · 가구',size:'38평',home:'아파트',tags:['마감이 깔끔해요','사후 관리가 좋아요'],text:'안방 침대와 침구를 같이 맡겼어요. 설치 뒤에도 커튼 길이를 한 번 더 봐 주셔서 감사했습니다.',photos:[],date:'2026-10-08'}
-];
+const TAGS=['품질이 좋아요','친절해요','종류가 다양해요','가성비가 좋아요','고급스러워요','추천을 잘해줘요','설명이 자세해요','주문제작을 잘해줘요'];
+const NV_TOTAL=45,NV_KW=[["품질이 좋아요", 40], ["친절해요", 28], ["종류가 다양해요", 24], ["가성비가 좋아요", 20], ["고급스러워요", 13]];
+const SAMPLE=[{"id": "nv1", "name": "뀨뀨11", "rating": 5, "kind": "커튼 · 블라인드", "tags": ["인테리어가 멋져요", "추천을 잘해줘요", "고급스러워요", "예쁜 소품이 많아요", "품질이 좋아요"], "text": "커튼과 블라인드 시공 정말 만족스럽습니다!\n먼저 거실 커튼은 컬러와 소재를 선택하는 과정에서 고민이 많았는데, 취향과 집 전체의 인테리어 분위기를 고려해서 정말 센스 있게 추천해 주셨어요. 덕분에 그레이 컬러의 속지와 겉지를 선택했는데, 실제로 설치하고 보니 기대했던 것보다 훨씬 고급스럽고 분위기 있어요. 은은하면서도 차분한 느낌이 정말 마음에 들고, 저희 집 화이트앤우드 인테리어와도 너무나 잘 어울립니다. 볼 때마다 선택하길 잘했다는 생각이 들어요.\n아이 방은 토끼 커튼으로 선택했는데요. 사실 처음에는 귀여운 디자인이라 자칫하면 너무 아기자기하거나 가벼운 느낌이 나지 않을까 걱정했어요. 그런데 실제로 설치하고 보니 그런 걱정이 전혀 필요 없었네요. 귀여운 토끼 디자인에 폼폼이가 귀엽고 원단 자체가 고급스러워서 전체적인 분위기가 정말 예뻐요. 귀여움과 고급스러움이 있습니다.\n주방 블라인드 역시 만족도가 높아요. 주방 가구와 주변 인테리어 컬러를 고려해서 선택했는데, 전체적인 색감의 조화가 정말 좋습니다. 튀지 않으면서도 공간에 자연스러워서 깔끔하고 세련된 분위기를 만들어 줘요.\n사장님께서 컬러와 소재를 고르는 과정에서 추천을 정말 잘해 주셨어요. 단순히 제품을 보여주고 선택하게 하는 것이 아니라, 집의 전체적인 인테리어와 분위기를 고려해서 어울리는 방향으로 제안해 주셔서 결정하는 데 큰 도움이 됐습니다. 거실부터 아이 방, 주방 그리고 사진에 없는 안방과 컴퓨터방까지 어느 하나 마음에 들지 않는 곳이 없을 정도로 결과물이 만족스럽습니다. 고급스럽고 미니멀한 분위기를 원하시는 분들께 정말 추천드리고 싶어요. 예쁜 공간을 완성할 수 있도록 도와주셔서 감사합니다!\n겨울 구스이불도 계약했는데 샘플만 보고 만져봐도 매우 고급스럽고 만족스럽습니다. 나중에 구스이불이 배송되면 사용 후 또 리뷰 남길게요!", "photos": [], "date": "2026-12-01"}, {"id": "nv2", "name": "js040220", "rating": 5, "kind": "커튼 · 블라인드", "tags": ["고급스러워요", "비싼 만큼 가치있어요", "품질이 좋아요", "인테리어가 멋져요", "추천을 잘해줘요"], "text": "이번에 인테리어 하면서 한스앤데코 사장님을 만나 전동커튼으로 설치했어요. 집 분위기에 맞게 고급스러운 재질과 전동커튼을 합리적인 가격으로 맞춰주셨고 빠른 응대와 방문상담도 만족스러웠습니다. 파주나 야당동 뿐만 아니라 전국에서 커튼 설치를 생각하고 계신다면 한스앤데코 추천드려요!! ❤️", "photos": [], "date": "2026-10-08"}, {"id": "nv3", "name": "날아라춘자스", "rating": 0, "kind": "침구 · 가구", "tags": ["가성비가 좋아요", "종류가 다양해요", "품질이 좋아요", "특색 있는 제품이 많아요", "예쁜 소품이 많아요"], "text": "이불에 대해서 1도 모르는 신혼부부입니다!\n설명도 자세히 해주고 서비스도 많이 챙겨주시고 제가 계속 같은 질문 해도 끝까지 잘 설명해주셔서 감사합니다.\n무엇보다 저희집 분위기에 맞게 디자인을 해주셔서 완성된 집이 기대가 됩니다!", "photos": [], "date": "2026-03-15"}, {"id": "nv4", "name": "Lyaaaaa6", "rating": 0, "kind": "커튼 · 블라인드", "tags": ["품질이 좋아요", "트렌디해요", "고급스러워요", "A/S가 세심해요", "친절해요"], "text": "새로 이사하는 집에 커튼 했어요~\n사실 커튼에 대해 잘 몰라서 막연히 그냥 가장 기본으로 하면 되겠지, 하고 방문했었는데 대표님의 친절하고 자세한 상담 덕에 저희집에 어울리는 예쁜 스타일로 고를수 있었어요!\n집의 전체적인 톤과 창밖 뷰, 가구사진 가져갔더니 대표님의 감각으로 어울리는 재질의 커튼으로 추천해주신게 저희집 스타일링에는 신의 한수였어요 ㅎㅎ 커튼이 집 전체 분위기를 확 살려주더라구요. 덕분에 새 집에서 기분좋은 살림 시작합니다~ 다음에 이사해서 커튼 다시 할 일 있으면 또 찾아올것 같아요 :)", "photos": [], "date": "2025-11-22"}, {"id": "nv5", "name": "찹찹찹쌀떡", "rating": 0, "kind": "홈스타일링", "tags": ["고급스러워요", "예쁜 소품이 많아요", "트렌디해요", "친절해요", "주문제작을 잘해줘요"], "text": "가구사면서 인테리어에 맞춰서 어떻게 커텐, 이불 맞춰야 할지 몰랐는데 사장님 감각이 너무 좋으셔서 톤 너무 잘맞췄어요ㅜㅜㅜ 신혼집 준비하면서 이것저것 색 맞추기가 너무 어려웠는데 추천해주시는 것마다 너무 고급스러워서 고개만 끄덕이다가 구매한거 같아요 ㅋㅋㅋㅋ 너무너무 열성적으로 설명도 잘해주시고 잘 챙겨주셔서 너무 감사드려요!!!! 파주오시면 꼭 방문해보세용!!!", "photos": [], "date": "2025-11-15"}, {"id": "nv6", "name": "또배고파7", "rating": 0, "kind": "침구 · 가구", "tags": ["가성비가 좋아요", "종류가 다양해요", "품질이 좋아요", "친절해요", "분위기가 편안해요"], "text": "사장님이 정말 친절하게 설명해 주셔서 편하게 상담할 수 있었어요:) 원단부터 색상, 디자인까지 전부 맞춤으로 진행했는데 정말 고급 그 자체~~\n예산 문제로 구스 대신 솜으로 선택했는데도 퀄리티도 너무 좋아용!! 서비스까지 챙겨주셔서 합리적인 예산으로 잘 구입했습니당\n덕분에 신혼집이 한층 더 고급스럽고 따뜻해 지겠어요. 감사합니다🌝🩷", "photos": [], "date": "2025-11-08"}, {"id": "nv7", "name": "yej****", "rating": 0, "kind": "침구 · 가구", "tags": ["종류가 다양해요", "품질이 좋아요", "특색 있는 제품이 많아요", "트렌디해요", "친절해요"], "text": "혼수 이불로 좋은 제품 찾아보고 한스앤데코 상담다녀오고 잘 봐주셔서 바로 계약 하고 왔습니다!!\n사장님이 직접 상담해주시면서 이불 종류부터 홈 스타일링까지 추천 해주시면서 다 설명해주셔서 좋았어요.\n구스 이불도 좋은 제품으로만 있고 이불도 60,80,180수 제품 종류별로 다양하게 다 있어서 쇼룸에서 만져보고 상담 받으니 이해하기도 쉽고 사장님 감각 너무 좋아요 강추입니다 ㅎㅎ 💖", "photos": [], "date": "2025-11-02"}, {"id": "nv8", "name": "Jyeon6", "rating": 0, "kind": "침구 · 가구", "tags": ["친절해요", "분위기가 편안해요", "추천을 잘해줘요", "품질이 좋아요", "고급스러워요"], "text": "사장님 정말 친절하셨어요 :)\n저희가 트윈 매트리스로 사용하고 매트리스 붙여쓰기로 했는데요. 그래서 무조건 이불을 제작해야 했거든요!! 근데 사장님이 좋은 디자인 골라주셨어요!ㅎㅎㅎ\n피부에 맞는 원단, 가구에 맞춰서 색상을 디자인 할 수 있어서 좋았어요!!\n커텐도 예쁜 색상과 예쁜 디자인이 정말 많아요!! 앞으로 사장님에게 이불이랑 커텐 많이 사려구요🥰", "photos": [], "date": "2025-10-25"}, {"id": "nv9", "name": "thd****", "rating": 0, "kind": "침구 · 가구", "tags": ["종류가 다양해요", "품질이 좋아요", "친절해요", "추천을 잘해줘요", "설명이 자세해요"], "text": "구스 이불로 구매했는데 친절하게 여러가지 보여주시며 추천도 잘 해주시고 맞춤이라 색 추천도 너무 꼼꼼히 해주셔서 예쁜걸로 잘 구매할 수 있었습니다! 지인들한테도 추천해주고 싶을 정도로 너무 만족해요! 좋은 이불 맞춰주셔서 감사합니다!🫶🏻", "photos": [], "date": "2025-10-25"}, {"id": "nv10", "name": "sle****", "rating": 0, "kind": "인테리어 컨설팅", "tags": ["친절해요", "주문제작을 잘해줘요", "설명이 자세해요", "비싼 만큼 가치있어요", "품질이 좋아요"], "text": "한스앤데코 스타일링을 제대로 해주시고 상담부터 인테리어 디자인까지 전부 케어 해주셔서 너무 좋았습니다^^\n세세한 부분까지 꼼꼼하게 신경 써주셔서 믿음이 갔어요. 공간에 어울리는 컬러와 소재 제안도 너무 센스 있었고요! 덕분에 집 분위기가 완전히 달라졌어요✨\n가구부터 조명, 소품까지 전체적인 밸런스를 너무 잘 잡아주셨어요. 한스앤데코 덕분에 우리 집이 완전히 새로 태어난 기분이에요🏡\n상담 과정에서도 제 취향을 정확히 캐치해주셔서 정말 만족했습니다😊 인테리어 고민 중이신 분들께 꼭 한스앤데코를 추천드려요!✨", "photos": [], "date": "2025-10-19"}];
 const RK='hd_reviews_v1',OK='hd_review_owner';
 let memR=[],memO=[];
 const ld=(k,m)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):m}catch(e){return m}};
@@ -454,6 +464,7 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch
 const getR=()=>ld(RK,memR),getO=()=>ld(OK,memO);
 const putR=a=>{memR=a;return sv(RK,a)},putO=a=>{memO=a;sv(OK,a)};
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nvNick=n=>{n=String(n);return n.includes('*')?n:n.slice(0,3)+'***'};
 const mask=n=>{n=String(n||'').trim();if(n.length<2)return n+'*';if(n.length===2)return n[0]+'*';return n[0]+'*'.repeat(n.length-2)+n[n.length-1]};
 const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -465,22 +476,22 @@ const reviewsPage=(v,nav)=>nav+`<section class="wrap rvp" data-rv="${v}"><div st
 <div class="rv-top" data-rvsum></div>
 <div class="rv-bar"><span style="display:contents">${['전체',...KINDS].map(k=>`<button class="chip" type="button" data-kind="${k}" aria-pressed="${k===rvState.kind}">${k}</button>`).join('')}</span><span class="sp"></span><label><input type="checkbox" data-rvph ${rvState.photo?'checked':''}> 사진 리뷰만</label><select data-rvsort aria-label="정렬"><option value="new">최신순</option><option value="hi">별점 높은순</option><option value="lo">별점 낮은순</option></select></div>
 <div class="rv-list" data-rvlist></div>
-<p class="note" style="margin-top:18px">‘예시’ 표시가 붙은 리뷰는 시안 화면을 보여 드리기 위한 예시입니다. 시안에서는 새로 쓴 리뷰가 이 브라우저에만 저장되고, 실제 사이트에서는 서버에 저장되어 모든 방문자에게 보입니다.</p></section>`+foot;
+<p class="note" style="margin-top:18px">‘네이버 방문자 리뷰’ 표시가 붙은 글은 네이버 플레이스 한스앤데코에 남겨진 방문자 리뷰를 옮긴 것입니다 (닉네임 일부 가림). <a href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버에서 전체 리뷰 보기 ↗</a><br>시안에서는 새로 쓴 리뷰가 이 브라우저에만 저장되고, 실제 사이트에서는 서버에 저장되어 모든 방문자에게 보입니다.</p></section>`+foot;
 function drawReviews(r){
  const box=r.querySelector('[data-rv]');if(!box)return;
  const all=allR(),own=getO();
- const avg=all.length?(all.reduce((a,b)=>a+b.rating,0)/all.length):0;
- const cnt=TAGS.map(t=>[t,all.filter(x=>(x.tags||[]).includes(t)).length]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const mineN=all.filter(x=>!x.sample).length;
+ const cnt=TAGS.map(t=>{const nv=(NV_KW.find(k=>k[0]===t)||[0,0])[1];return [t,nv+all.filter(x=>!x.sample&&(x.tags||[]).includes(t)).length]}).sort((a,b)=>b[1]-a[1]).slice(0,5);
  const mx=Math.max(1,...cnt.map(c=>c[1]));
- box.querySelector('[data-rvsum]').innerHTML=`<div class="rv-score"><b>${avg.toFixed(1)}</b><div><span class="st">${stars(Math.round(avg))}</span><small>리뷰 ${all.length}개</small></div></div><div class="rv-tags"><h3>이런 리뷰가 많았어요</h3>${cnt.map(([t,c])=>`<div><span>${t}</span><i><s style="width:${c/mx*100}%"></s></i><em>${c}</em></div>`).join('')}</div>`;
+ box.querySelector('[data-rvsum]').innerHTML=`<div class="rv-score"><b>${NV_TOTAL+mineN}</b><div><small style="margin:0;color:var(--ink);font-size:16px">방문자 리뷰</small><small>네이버 방문자 리뷰 ${NV_TOTAL}개 포함</small></div></div><div class="rv-tags"><h3>이런 점이 좋았어요 <small style="font-weight:400;color:var(--mute)">네이버 ${NV_TOTAL}명 참여</small></h3>${cnt.map(([t,c])=>`<div><span>${t}</span><i><s style="width:${c/mx*100}%"></s></i><em>${c}</em></div>`).join('')}</div>`;
  let L=all.filter(x=>rvState.kind==='전체'||x.kind===rvState.kind).filter(x=>!rvState.photo||(x.photos||[]).length);
  L.sort((a,b)=>rvState.sort==='hi'?b.rating-a.rating||b.date.localeCompare(a.date):rvState.sort==='lo'?a.rating-b.rating||b.date.localeCompare(a.date):b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));
  box.querySelector('[data-rvsort]').value=rvState.sort;
- box.querySelector('[data-rvlist]').innerHTML=L.length?L.map(x=>{const mine=!x.sample&&own.includes(x.id);return `<article class="rv"><div class="rv-h"><span class="av" aria-hidden="true">${esc(String(x.name).trim()[0]||'?')}</span><div><div class="who">${esc(mask(x.name))} ${x.sample?'<span class="badge">예시</span>':''}${mine?' <span class="badge">내 리뷰</span>':''}</div><div class="dt">${esc(x.date)}${x.edited?' · 수정됨':''}</div></div>${x.sample?'':`<div class="own"><button type="button" data-ed="${esc(x.id)}">수정</button><button type="button" data-del="${esc(x.id)}">삭제</button></div>`}</div>
-<div><span class="st" aria-label="별점 ${x.rating}점">${stars(x.rating)}</span></div>
+ box.querySelector('[data-rvlist]').innerHTML=L.length?L.map(x=>{const mine=!x.sample&&own.includes(x.id);return `<article class="rv"><div class="rv-h"><span class="av" aria-hidden="true">${esc(String(x.name).trim()[0]||'?')}</span><div><div class="who">${esc(x.sample?nvNick(x.name):mask(x.name))} ${x.sample?'<span class="badge nvb">N 네이버 방문자 리뷰</span>':''}${mine?' <span class="badge">내 리뷰</span>':''}</div><div class="dt">${esc(x.date)}${x.edited?' · 수정됨':''}</div></div>${x.sample?'':`<div class="own"><button type="button" data-ed="${esc(x.id)}">수정</button><button type="button" data-del="${esc(x.id)}">삭제</button></div>`}</div>
+${x.rating?`<div><span class="st" aria-label="별점 ${x.rating}점">${stars(x.rating)}</span></div>`:''}
 <div class="meta">${[x.kind,x.size,x.home].filter(Boolean).map(m=>`<span>${esc(m)}</span>`).join('')}</div>
 ${(x.photos||[]).length?`<div class="ph-row">${x.photos.map((p,i)=>`<button type="button" data-rph="${esc(x.id)}|${i}" aria-label="리뷰 사진 ${i+1} 크게 보기"><img src="${esc(phSrc(p))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
-<p class="tx">${esc(x.text)}</p>${(x.tags||[]).length?`<div class="tg">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</article>`}).join(''):`<p class="rv-empty">조건에 맞는 리뷰가 없습니다.</p>`;
+<p class="tx${String(x.text).length>260?' clip':''}" ${String(x.text).length>260?'data-more':''}>${esc(x.text)}</p>${String(x.text).length>260?'<button type="button" class="more" data-morebtn>더보기</button>':''}${(x.tags||[]).length?`<div class="tg">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</article>`}).join(''):`<p class="rv-empty">조건에 맞는 리뷰가 없습니다.</p>`;
 }
 const rvm=document.getElementById('rvm'),rvbox=document.getElementById('rvbox');
 let rvLast=null;
@@ -530,6 +541,7 @@ function wireReviews(r){
  box.querySelector('[data-rvph]').onchange=e=>{rvState.photo=e.target.checked;drawReviews(r)};
  box.querySelector('[data-rvsort]').onchange=e=>{rvState.sort=e.target.value;drawReviews(r)};
  box.querySelector('[data-rvlist]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-morebtn')){const t=b.previousElementSibling;const o=t.classList.toggle('clip');b.textContent=o?'더보기':'접기';return}
   if(b.dataset.rph){const [id,i]=b.dataset.rph.split('|');const x=allR().find(z=>z.id===id);if(x)openPhotos(x.photos.map(phSrc),+i);return}
   const id=b.dataset.ed||b.dataset.del;const x=getR().find(z=>z.id===id);if(!x)return;
   if(b.dataset.ed)pwM(x,()=>formM(x,r));else pwM(x,()=>delM(x,r))});
@@ -576,6 +588,10 @@ const cats=()=>`<div class="cats">${CATS.map((c,ci)=>`<div class="cat" data-lbsc
 <div class="cat-sl" data-catsl>${c.g.map((k,i)=>`<button type="button" data-lb="${k}" data-cat="${ci}" aria-label="${c.t} 사진 ${i+1} 크게 보기">${im(k,c.t+' 작업 사진 '+(i+1))}</button>`).join('')}</div></div>`).join('')}</div>`;
 const LIT=[['L1off','L1on','카멜 소파 거실'],['n08','n09','카멜 레더 리빙'],['L2off','L2on','거실 TV 벽과 쉬어 커튼'],['n27','n28','월넛 다이닝 룸'],['n37','n38','월넛 & 마블 스위트']];
 const BULB=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="gl" d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3zM9.6 19.5h4.8M10.4 21.5h3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const RVQ=['nv2','nv5','nv9'];
+const rvTeaser=v=>{const L=RVQ.map(id=>SAMPLE.find(x=>x.id===id));return `<section class="wrap"><div class="rvq-h"><h2>Reviews</h2><a class="btn" href="#${v}-reviews">리뷰 전체 보기</a></div>
+<div class="rvq-kw">${NV_KW.map(k=>`<span>${k[0]}<b>${k[1]}</b></span>`).join('')}</div>
+<div class="rvq">${L.map(x=>`<article><p>“${esc(x.text.replace(/\n/g,' ').slice(0,150))}${x.text.length>150?'…':''}”</p><span class="who">${esc(nvNick(x.name))} · ${esc(x.kind)} · <span style="color:#03a94d">N</span> 네이버 방문자 리뷰</span></article>`).join('')}</div></section>`};
 const showroom=v=>`<section class="wrap"><h2>Showroom</h2><div class="show"><div><span class="badge">100% 예약제</span><p class="lead">쇼룸은 <b>예약하신 분만</b> 방문하실 수 있습니다.</p><p class="note" style="margin:0">한 팀씩 충분한 시간을 들여 원단과 가구를 직접 보고 상담할 수 있도록 100% 예약제로 운영합니다. 방문 전 꼭 예약해 주세요.</p></div>
 <div><dl><dt>위치</dt><dd>경기도 ${ADDR} (야당역 3번 출구 도보 6분)</dd><dt>운영 시간</dt><dd>오전 11시 – 오후 7시 · 연중무휴 (예약 필수)</dd><dt>예약 방법</dt><dd>전화 ${TEL} · 네이버 예약 · 상담 신청</dd><dt>주차</dt><dd>쇼룸 앞 주차 가능</dd></dl>
 <div class="acts"><a class="btn cta" href="#${v}-contact">방문 예약하기</a><a class="out" href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버 예약 ↗</a><a class="out" href="tel:01033065975">전화 예약 ↗</a></div></div></div></section>`;
@@ -589,7 +605,7 @@ const A={
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
  <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>커튼·블라인드 · 가구·홈데코 · 인테리어 컨설팅<br>파주 쇼룸 ${ADDR}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  </div></div>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('a')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('a')}${rvTeaser('a')}
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">빛과 소재, 가구의 비례를 하나로 잇는 공간 컨설팅</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
@@ -606,7 +622,7 @@ const B={
  nav2(){return `<div style="position:relative;height:88px">${this.nav()}</div>`},
  home(){return `<div class="hero">${this.nav()}${im('n38','월넛 침실 간접조명',false)}${im('n09','카멜 가죽 소파 거실',false)}<img class="x3" src="img/n07.jpg" alt="오크 & 마블 키친">
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>빛이 머무는 공간을 만듭니다 · 쇼룸 ${ADDR}</p><a class="btn cta" href="#b-contact">${CTA}</a></div></div>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('b')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('b')}${rvTeaser('b')}
  <section class="wrap" style="background:#1c1916"><h2>한스앤데코</h2>${aboutTxt}<div style="margin-top:28px">${facts}</div></section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap" style="text-align:center"><h2>상담 신청</h2><a class="btn cta" href="#b-contact">${CTA}</a></section>`+foot},
@@ -624,7 +640,7 @@ const C={
  <div><a class="btn cta" href="#c-contact">${CTA}</a></div></div>
  <div class="stage">${ORDER.map((id,i)=>`<img src="img/${P[id].cover}.jpg" alt="${P[id].name}" data-st="${id}" class="${i?'':'on'}" ${i>2?'loading="lazy"':''}>`).join('')}</div></div>
  <section class="wrap"><div class="two"><h2>한스앤데코</h2><div>${aboutTxt}</div></div><div style="margin-top:36px">${facts}</div></section>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('c')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('c')}${rvTeaser('c')}
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><div class="two"><h2 style="margin:0">상담 신청</h2><div><p style="margin:0 0 20px">${TEL} · 인스타그램 메시지로도 상담할 수 있습니다.</p><a class="btn cta" href="#c-contact">${CTA}</a></div></div></section>`+foot},
  works(){return this.nav()+`<section class="wrap"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
@@ -640,7 +656,7 @@ const D={
  home(){return `<div class="hero">${this.nav()}<video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="작업 공간 영상"></video>
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">한스앤데코의 공간 철학</p></section>
- <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('d')}
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('d')}${rvTeaser('d')}
  <section class="wrap white"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap"><h2>상담 신청</h2>${form('d')}</section>`+foot},
  works(){return this.nav(1)+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2><div class="mas">${ORDER.flatMap(id=>P[id].g.slice(0,3).map(k=>`<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`)).join('')}</div>${tmpNote}</section>`+foot},
