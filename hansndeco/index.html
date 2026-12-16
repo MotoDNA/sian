@@ -76,6 +76,13 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 @media(max-width:760px){.cat{grid-template-columns:minmax(0,1fr);gap:16px}.cat-h p{margin-bottom:0}.cat-nav{display:none}.cat-sl button{height:clamp(220px,62vw,340px)}}
 #lbimg{cursor:zoom-out}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+header.nav.fl{position:fixed!important;inset:0 0 auto!important;z-index:45;--nb:255,255,255;background:rgba(var(--nb),1);transition:transform .38s ease,background-color .35s ease;will-change:transform}
+header.nav.fl.sc{background:rgba(var(--nb),.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+header.nav.fl.hid{transform:translateY(-100%)}
+.vb header.nav.fl{--nb:20,18,16}
+.vd header.nav.fl:not(.solid){--nb:29,27,25}
+.vd header.nav.fl.solid{--nb:239,234,227}
+@media(prefers-reduced-motion:reduce){header.nav.fl{transition:none}}
 .back{position:fixed;right:14px;bottom:14px;z-index:40;background:#fff;color:#111;border:1px solid #111;padding:10px 16px;font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .form label{display:grid;gap:6px;font-size:14px}
@@ -142,8 +149,8 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 /* 시안 A : Gallery */
 .va{--bg:#fff}
 .va .nav{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px;position:relative;z-index:5}
-.wm img{height:56px;width:56px;display:block}
-@media(max-width:760px){.wm img{height:46px;width:46px}}
+header.nav .wm img{height:56px!important;width:56px!important;display:block;filter:none!important;object-fit:contain;opacity:1!important;transform:none!important;position:static!important}
+@media(max-width:760px){header.nav .wm img{height:46px!important;width:46px!important}}
 .va .wm{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.18em;text-decoration:none}
 .va .menu{display:flex;gap:clamp(12px,2.5vw,34px);font-size:14px;flex-wrap:wrap}
 .va .menu a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
@@ -655,6 +662,13 @@ function wire(r){
  const ph=r.querySelector('[data-phil]');if(ph){const sp=[...ph.querySelectorAll('span')];const upd=()=>{const b=ph.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.5)));sp.forEach((s,i)=>s.classList.toggle('on',i<p*sp.length+.5))};if(matchMedia('(prefers-reduced-motion:reduce)').matches)sp.forEach(s=>s.classList.add('on'));else{addEventListener('scroll',upd,{passive:true});upd()}}
  r.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const g=k=>(d.get(k)||'-').toString();const box=f.nextElementSibling;box.querySelector('.bub').textContent=`[한스앤데코 상담 신청]\n성함: ${g('n')}\n연락처: ${g('p')}\n단지·평형: ${g('a')} ${g('s')}\n분야: ${g('k')}\n희망 시기: ${g('t')}\n예산: ${g('b')}\n메시지: ${g('m')}`;box.classList.add('on');box.scrollIntoView({block:'nearest'})}));
 }
+let navY=0,navEl=null;
+function setupNav(){navEl=app.querySelector('header.nav');if(!navEl)return;const pos=getComputedStyle(navEl).position;
+ if(pos==='static'||pos==='relative'){const sp=document.createElement('div');sp.className='navsp';sp.style.height=navEl.offsetHeight+'px';navEl.before(sp)}
+ navEl.classList.add('fl');navY=scrollY;navEl.classList.toggle('sc',scrollY>8)}
+addEventListener('scroll',()=>{if(!navEl)return;const y=scrollY,d=y-navY;navEl.classList.toggle('sc',y>8);
+ if(y<=8||d<-4)navEl.classList.remove('hid');else if(d>4&&y>navEl.offsetHeight)navEl.classList.add('hid');
+ if(Math.abs(d)>4)navY=y},{passive:true});
 function render(){
  const h=(location.hash||'').replace('#',''),parts=h.split('-'),v=parts[0],pg=parts.slice(1).join('-')||'home';let html;
  document.body.className='';
@@ -663,7 +677,7 @@ function render(){
   if(pg==='works')html=M.works();else if(pg==='reviews')html=M.reviews();else if(pg==='contact')html=M.contact();else if(pg==='about')html=M.about();
   else if(P[pg])html=M.project(pg);else html=M.home();
   html=`<div class="v${v}">${html}</div><a class="back" href="#home">← 시안 목록</a>`;}
- app.innerHTML=html;wire(app);lb.classList.remove('on');window.scrollTo(0,0);
+ app.innerHTML=html;wire(app);setupNav();lb.classList.remove('on');window.scrollTo(0,0);
 }
 addEventListener('hashchange',render);render();
 }
