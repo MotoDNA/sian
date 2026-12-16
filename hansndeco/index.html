@@ -535,7 +535,7 @@ const CATS=[
 const cats=()=>`<div class="cats">${CATS.map((c,ci)=>`<div class="cat" data-lbscope><div class="cat-h"><span class="no">${c.no}</span><h3>${c.t}</h3><p>${c.d}</p><span class="cnt">사진 ${c.g.length}장 · 누르면 크게 보기</span><div class="cat-nav"><button type="button" data-cp aria-label="${c.t} 이전 사진">←</button><button type="button" data-cn aria-label="${c.t} 다음 사진">→</button></div></div>
 <div class="cat-sl" data-catsl>${c.g.map((k,i)=>`<button type="button" data-lb="${k}" data-cat="${ci}" aria-label="${c.t} 사진 ${i+1} 크게 보기">${im(k,c.t+' 작업 사진 '+(i+1))}</button>`).join('')}</div></div>`).join('')}</div>`;
 // ---------- 시안 A ----------
-const HA=['n09','n38','n01','n07','n21','n30','n42','n43'];
+const HA=['h1','h2','h3'];
 const A={
  nav:()=>`<header class="nav wrap"><a class="wm" href="#a">HAN’S &amp; DECO</a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
