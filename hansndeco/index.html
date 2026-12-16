@@ -725,20 +725,20 @@ function wireBreeze(box){
   src=document.createElement('canvas');src.width=Math.round(iw*sc*dpr);src.height=Math.round(ih*sc*dpr);src.getContext('2d').drawImage(img,0,0,src.width,src.height);
   N=Math.max(8,Math.round((R.x1-R.x0)*iw*sc/COL));d=new Float32Array(N);v=new Float32Array(N);draw(0)}
  function draw(tm){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(src,ox*dpr,oy*dpr);
-  const iw=src.width,ih=src.height,rx=R.x0*iw,ry=R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1400)*.6;
-  for(let i=0;i<N;i++){const e=Math.sin(Math.PI*(i+.5)/N),pleat=Math.sin(i*.9+tm/500)*.35,off=(d[i]+(amb+pleat)*e)*dpr;
+  const iw=src.width,ih=src.height,rx=R.x0*iw,ry=R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1400)*.25;
+  for(let i=0;i<N;i++){const e=Math.sin(Math.PI*(i+.5)/N),pleat=Math.sin(i*.9+tm/700)*.12,off=(d[i]+(amb+pleat)*e)*dpr;
    if(Math.abs(off)<.05)continue;const k=off/rh;
    ctx.setTransform(1,0,k,1,ox*dpr-k*(oy*dpr+ry),oy*dpr);ctx.drawImage(src,rx+i*cw,ry,cw+.6,rh,rx+i*cw,ry,cw+.6,rh)}
   ctx.setTransform(1,0,0,1,0,0)}
  function step(tm){if(!vis){run=false;return}
-  energy=0;for(let i=0;i<N;i++){const l=d[i-1]??0,r=d[i+1]??0;v[i]+=(-d[i]*.035+(l+r-2*d[i])*.18);v[i]*=.94;}
+  energy=0;for(let i=0;i<N;i++){const l=d[i-1]??0,r=d[i+1]??0;v[i]+=(-d[i]*.035+(l+r-2*d[i])*.18);v[i]*=.91;}
   for(let i=0;i<N;i++){d[i]+=v[i];energy+=Math.abs(v[i])+Math.abs(d[i])*.02}
   draw(tm);raf=requestAnimationFrame(step)}
  function start(){if(!run&&vis){run=true;raf=requestAnimationFrame(step)}}
  function poke(cx,cy){const b=box.getBoundingClientRect(),x=(cx-b.left-ox)/sc/img.naturalWidth,y=(cy-b.top-oy)/sc/img.naturalHeight;
   const p={x,y,t:performance.now()};if(last&&p.t-last.t<120){const vx=(cx-last.cx)/Math.max(8,p.t-last.t)*16;
    if(x>R.x0-.04&&x<R.x1+.04&&y>R.y0-.05&&y<R.y1+.05){const c=(x-R.x0)/(R.x1-R.x0)*N,w=N*.07;
-    for(let i=Math.max(0,Math.floor(c-3*w));i<Math.min(N,Math.ceil(c+3*w));i++){const g=Math.exp(-((i-c)**2)/(2*w*w));v[i]+=Math.max(-9,Math.min(9,vx))*g*.6*Math.sin(Math.PI*(i+.5)/N)}
+    for(let i=Math.max(0,Math.floor(c-3*w));i<Math.min(N,Math.ceil(c+3*w));i++){const g=Math.exp(-((i-c)**2)/(2*w*w));v[i]+=Math.max(-4,Math.min(4,vx))*g*.22*Math.sin(Math.PI*(i+.5)/N)}
     box.classList.add('touched');start()}}
   last={...p,cx}}
  box.addEventListener('pointermove',e=>poke(e.clientX,e.clientY));
