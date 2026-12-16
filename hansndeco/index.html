@@ -106,7 +106,10 @@ header.nav.fl.hid{transform:translateY(-100%)}
 .steps b{display:block;font-weight:500;font-size:18px;margin-bottom:6px}
 .steps p{margin:0;font-size:15px;opacity:.75}
 @media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.foot{padding-block:40px;font-size:13px;opacity:.7;line-height:1.9}
+.foot{padding-block:40px;font-size:13px;line-height:1.9;display:flex;align-items:center;gap:22px}
+.foot-t{opacity:.7}
+.foot-lg{width:64px;height:64px;flex:0 0 auto;display:block}
+@media(max-width:760px){.foot{flex-direction:column;align-items:flex-start;gap:14px}.foot-lg{width:56px;height:56px}}
 .ph{background:#fff3b0;color:#4a3d00;padding:0 4px}
 .detail-g{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .detail-g img{width:100%;height:100%;object-fit:cover}
@@ -474,7 +477,7 @@ const form=(v)=>`<form class="form" data-form>
 <div class="full"><button class="btn cta" type="submit">${CTA}</button></div>
 </form>
 <div class="msg" data-msg><b>대표님 메신저에는 이렇게 도착합니다 (예시)</b><div class="bub"></div><p class="note" style="margin:10px 0 0">시안이라 실제로 전송되지 않습니다. 실제 구축 때 카카오 알림톡(발송 서비스·채널·문구 승인 필요, 건당 비용 발생) 또는 무료 ‘나에게 보내기’(1명만 수신)로 연결합니다.</p></div>`;
-const foot=`<footer class="foot wrap">HAN’S &amp; DECO 한스앤데코 · 쇼룸 ${ADDR} · ${TEL}<br>대표 한승희 · 사업자등록번호 342-22-01787</footer>`;
+const foot=`<footer class="foot wrap"><img class="foot-lg" src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 원형 로고"><div class="foot-t">HAN’S &amp; DECO 한스앤데코 · 쇼룸 ${ADDR} · ${TEL}<br>대표 한승희 · 사업자등록번호 342-22-01787</div></footer>`;
 const menu=(v,ko)=>{const L=ko?['소개','작업','리뷰','상담','인스타그램']:['About','Works','Reviews','Contact','Instagram'];return `<nav class="menu" aria-label="메뉴"><a href="#${v}-about">${L[0]}</a><a href="#${v}-works">${L[1]}</a><a href="#${v}-reviews">${L[2]}</a><a href="#${v}-contact">${L[3]}</a><a href="${IG}" target="_blank" rel="noopener">${L[4]}</a></nav>`};
 const projectBody=(v,id)=>{const p=P[id];const g=p.g.map((k,i)=>`<div class="${LAND.has(k)?'w':''}">${im(k,p.name+' 사진 '+(i+1),i>1)}</div>`).join('');
  const lt=p.pairs?`<h2 style="margin-top:56px">조명 켜기 · 끄기</h2><p class="note" style="margin:-8px 0 20px">같은 자리에서 찍은 두 장입니다. PC에서는 사진에 마우스를 올리면, 휴대폰에서는 0.5초 꾹 누르면 간접조명을 켠 모습으로 바뀝니다.</p><div class="lts">${p.pairs.map(([a,b])=>`<figure class="lt" data-lt tabindex="0" aria-label="${p.name} 조명 켜고 끄기 비교 사진"><img src="img/${a}.jpg" alt="${p.name} 조명 끈 모습" loading="lazy"><img src="img/${b}.jpg" alt="${p.name} 조명 켠 모습" loading="lazy"><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>`).join('')}</div>`:'';
