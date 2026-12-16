@@ -55,6 +55,26 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 @media(max-width:600px){.lb .nv{width:44px;height:44px;font-size:18px;top:auto;bottom:84px;transform:none}}
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
 .strip img{flex:none;height:clamp(260px,38vw,520px);width:auto;scroll-snap-align:start}
+.cats{display:grid;gap:clamp(48px,6vw,88px)}
+.cat{display:grid;grid-template-columns:minmax(220px,.32fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);align-items:start}
+.cat-h .no{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.2em;color:var(--acc)}
+.vb .cat-h .no{color:#c9a27a}
+.cat-h h3{font-family:"Noto Serif KR",serif;font-size:clamp(22px,2.2vw,30px);margin:6px 0 12px;line-height:1.3}
+.cat-h p{margin:0 0 18px;color:var(--mute);font-size:15px}
+.cat-h .cnt{font-size:13px;color:var(--mute)}
+.cat-nav{display:flex;gap:8px;margin-top:18px}
+.cat-nav button{width:44px;height:44px;border:1px solid var(--line);background:none;color:inherit;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
+.cat-nav button:hover{border-color:currentColor}
+.cat-nav button:disabled{opacity:.3;cursor:default}
+.cat-sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--g)*-1);padding-right:var(--g)}
+.cat-sl::-webkit-scrollbar{display:none}
+.cat-sl button{flex:none;height:clamp(240px,30vw,420px);padding:0;border:0;background:none;overflow:hidden;scroll-snap-align:start;cursor:zoom-in;position:relative}
+.cat-sl img{height:100%;width:auto;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.cat-sl button:hover img,.cat-sl button:focus-visible img{transform:scale(1.05);filter:brightness(1.06)}
+.cat-sl button::after{content:"+";position:absolute;right:12px;bottom:10px;width:34px;height:34px;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#1d1b19;font-size:20px;opacity:0;transform:translateY(6px);transition:.35s}
+.cat-sl button:hover::after{opacity:1;transform:none}
+@media(max-width:760px){.cat{grid-template-columns:minmax(0,1fr);gap:16px}.cat-h p{margin-bottom:0}.cat-nav{display:none}.cat-sl button{height:clamp(220px,62vw,340px)}}
+#lbimg{cursor:zoom-out}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
 .back{position:fixed;right:14px;bottom:14px;z-index:40;background:#fff;color:#111;border:1px solid #111;padding:10px 16px;font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -502,6 +522,12 @@ function wireMap(m){
  if(im.complete)center();else im.onload=center;
  new ResizeObserver(()=>draw()).observe(m);
 }
+const CATS=[
+ {no:'01',t:'커튼 · 블라인드',d:'창의 크기와 빛이 드는 방향에 맞춰 쉬어·암막 커튼과 블라인드를 맞춤 제작하고 시공합니다.',g:['n43','n09','n21','n44','n37','n41','n23','n33','n47','n39','n19','n29']},
+ {no:'02',t:'가구 · 홈데코',d:'소파·침대·다이닝 가구부터 베딩과 소품까지, 공간의 톤에 맞춰 고르고 배치합니다.',g:['n01','n38','n35','n16','n30','n49','n11','n28','n32','n18','n26','n13']},
+ {no:'03',t:'인테리어 컨설팅',d:'마감재와 조명, 가구 배치까지 집 전체의 방향을 함께 정리하는 토탈 인테리어 컨설팅입니다.',g:['n07','n46','n42','n02','n45','n14','n05','n15','n12','n48','n17','n40']}];
+const cats=()=>`<div class="cats">${CATS.map((c,ci)=>`<div class="cat" data-lbscope><div class="cat-h"><span class="no">${c.no}</span><h3>${c.t}</h3><p>${c.d}</p><span class="cnt">사진 ${c.g.length}장 · 누르면 크게 보기</span><div class="cat-nav"><button type="button" data-cp aria-label="${c.t} 이전 사진">←</button><button type="button" data-cn aria-label="${c.t} 다음 사진">→</button></div></div>
+<div class="cat-sl" data-catsl>${c.g.map((k,i)=>`<button type="button" data-lb="${k}" data-cat="${ci}" aria-label="${c.t} 사진 ${i+1} 크게 보기">${im(k,c.t+' 작업 사진 '+(i+1))}</button>`).join('')}</div></div>`).join('')}</div>`;
 // ---------- 시안 A ----------
 const HA=[['n43','n09','n38'],['n01','n46','n49'],['n07','n21','n30'],['n42','n17','n28']];
 const A={
@@ -509,13 +535,12 @@ const A={
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero>${HA[0].map((k,i)=>im(k,'한스앤데코 대표 사진',false)).join('')}
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  <div class="hctl"><button data-hp aria-label="이전 사진">←</button><button data-hn aria-label="다음 사진">→</button></div></div></div>
- <section class="wrap"><div class="shead"><h2>작업 공간</h2><a class="btn" href="#a-works">전체 작업 보기</a></div>${tiles('a')}</section>
- <section class="wrap"><h2>디테일</h2><div class="strip" data-strip>${['n45','n05','n11','n44','n14','n19','n48','n23','n28','n33','n35','n39','n41','n40'].map(k=>im(k,'디테일 사진')).join('')}</div><p class="hint">스크롤로 넘겨 보기 →</p></section>
+ <section class="wrap"><h2>작업 분야</h2>${cats()}</section>
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">빛과 소재, 가구의 비례를 하나로 잇는 공간 컨설팅</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><h2>상담 신청</h2><p>원하는 분위기와 창 사진만 있어도 상담이 가능합니다.</p><a class="btn cta" href="#a-contact">${CTA}</a></section>`+foot},
- works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">작업 공간</h1>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
+ works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">작업 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
  about(){return this.nav()+`<section class="wrap"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt}</div></div></section><section class="wrap">${facts}</section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('a')}${dir}</section>`+foot},
  reviews(){return reviewsPage('a',this.nav())},
@@ -527,12 +552,11 @@ const B={
  nav2(){return `<div style="position:relative;height:88px">${this.nav()}</div>`},
  home(){return `<div class="hero">${this.nav()}${im('n38','월넛 침실 간접조명',false)}${im('n09','카멜 가죽 소파 거실',false)}<img class="x3" src="img/n07.jpg" alt="오크 & 마블 키친">
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>빛이 머무는 공간을 만듭니다 · 쇼룸 ${ADDR}</p><a class="btn cta" href="#b-contact">${CTA}</a></div></div>
- <section class="wrap"><h2>작업 공간</h2><div class="alt">${ORDER.slice(0,5).map(id=>`<a class="row" href="#b-${id}"><div class="pic">${im(P[id].cover,P[id].name)}</div><div><small>${P[id].tag}</small><h3>${P[id].name}</h3><p>${P[id].line}</p><span class="btn">공간 보기</span></div></a>`).join('')}</div>
- <div style="margin-top:60px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">${tmpNote}<a class="btn" href="#b-works">전체 작업 보기</a></div></section>
+ <section class="wrap"><h2>작업 분야</h2>${cats()}</section>
  <section class="wrap" style="background:#1c1916"><h2>한스앤데코</h2>${aboutTxt}<div style="margin-top:28px">${facts}</div></section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap" style="text-align:center"><h2>상담 신청</h2><a class="btn cta" href="#b-contact">${CTA}</a></section>`+foot},
- works(){return this.nav2()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">작업 공간</h1>${tiles('b')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
+ works(){return this.nav2()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">작업 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('b')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
  about(){return this.nav2()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:24px">한스앤데코 소개</h1>${aboutTxt}<div style="margin-top:28px">${facts}</div></section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav2()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('b')}${dir}</section>`+foot},
  reviews(){return reviewsPage('b',this.nav2())},
@@ -546,10 +570,10 @@ const C={
  <div><a class="btn cta" href="#c-contact">${CTA}</a></div></div>
  <div class="stage">${ORDER.map((id,i)=>`<img src="img/${P[id].cover}.jpg" alt="${P[id].name}" data-st="${id}" class="${i?'':'on'}" ${i>2?'loading="lazy"':''}>`).join('')}</div></div>
  <section class="wrap"><div class="two"><h2>한스앤데코</h2><div>${aboutTxt}</div></div><div style="margin-top:36px">${facts}</div></section>
- <section class="wrap"><h2>작업 공간</h2>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>
+ <section class="wrap"><h2>작업 분야</h2>${cats()}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><div class="two"><h2 style="margin:0">상담 신청</h2><div><p style="margin:0 0 20px">${TEL} · 인스타그램 메시지로도 상담할 수 있습니다.</p><a class="btn cta" href="#c-contact">${CTA}</a></div></div></section>`+foot},
- works(){return this.nav()+`<section class="wrap"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:28px">작업 공간</h1>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
+ works(){return this.nav()+`<section class="wrap"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:28px">작업 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
  about(){return this.nav()+`<section class="wrap"><div class="two"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700">한스앤데코 소개</h1><div>${aboutTxt}</div></div><div style="margin-top:36px">${facts}</div></section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('c')}${dir}</section>`+foot},
  reviews(){return reviewsPage('c',this.nav())},
@@ -562,10 +586,10 @@ const D={
  home(){return `<div class="hero">${this.nav()}<video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="작업 공간 영상"></video>
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">한스앤데코의 공간 철학</p></section>
- <section class="wrap"><h2>작업 공간</h2><div class="mas">${ORDER.map(id=>`<a data-lb="${P[id].cover}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(P[id].cover,P[id].name)}${ov(id)}</a>`).join('')}${['n02','n13','n23','n35','n39','n42'].map(k=>{const id=ORDER.find(i=>P[i].g.includes(k));return `<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`}).join('')}</div>${tmpNote}</section>
+ <section class="wrap"><h2>작업 분야</h2>${cats()}</section>
  <section class="wrap white"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap"><h2>상담 신청</h2>${form('d')}</section>`+foot},
- works(){return this.nav(1)+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">작업</h1><div class="mas">${ORDER.flatMap(id=>P[id].g.slice(0,3).map(k=>`<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`)).join('')}</div>${tmpNote}</section>`+foot},
+ works(){return this.nav(1)+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">작업 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2><div class="mas">${ORDER.flatMap(id=>P[id].g.slice(0,3).map(k=>`<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`)).join('')}</div>${tmpNote}</section>`+foot},
  about(){return this.nav(1)+`<section class="wrap white"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:24px">소개</h1>${aboutTxt}<div style="margin-top:28px">${facts}</div></section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav(1)+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('d')}${dir}</section>`+foot},
  reviews(){return reviewsPage('d',this.nav(1))},
@@ -580,14 +604,15 @@ const app=document.getElementById('app');
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
 let lastFocus=null,heroIdx=0;
 let lbList=[],lbIdx=0;
-function showLb(i){lbIdx=(i+lbList.length)%lbList.length;const it=lbList[lbIdx],a=document.getElementById('lblink');document.getElementById('lbct').textContent=(lbIdx+1)+' / '+lbList.length;if(it.src){lbimg.src=it.src;lbimg.alt='고객 리뷰 사진';document.getElementById('lbname').textContent='고객 리뷰 사진';a.hidden=true}else{const t=it.dataset,k=t.lb,id=t.id,v=t.v;lbimg.src='img/'+k+'.jpg';lbimg.alt=P[id].name;document.getElementById('lbname').textContent=P[id].name;a.href='#'+v+'-'+id;a.hidden=false}const one=lbList.length<2;document.getElementById('lbp').hidden=one;document.getElementById('lbn').hidden=one}
+function showLb(i){lbIdx=(i+lbList.length)%lbList.length;const it=lbList[lbIdx],a=document.getElementById('lblink');document.getElementById('lbct').textContent=(lbIdx+1)+' / '+lbList.length;if(it.dataset&&it.dataset.cat){const c=CATS[+it.dataset.cat];lbimg.src='img/'+it.dataset.lb+'.jpg';lbimg.alt=c.t+' 작업 사진';document.getElementById('lbname').textContent=c.t;a.hidden=true}else if(it.src){lbimg.src=it.src;lbimg.alt='고객 리뷰 사진';document.getElementById('lbname').textContent='고객 리뷰 사진';a.hidden=true}else{const t=it.dataset,k=t.lb,id=t.id,v=t.v;lbimg.src='img/'+k+'.jpg';lbimg.alt=P[id].name;document.getElementById('lbname').textContent=P[id].name;a.href='#'+v+'-'+id;a.hidden=false}const one=lbList.length<2;document.getElementById('lbp').hidden=one;document.getElementById('lbn').hidden=one}
 function openPhotos(srcs,i){lastFocus=document.activeElement;lbList=srcs.map(src=>({src}));showLb(i);lb.classList.add('on');document.getElementById('lbx').focus()}
-function openLb(el){lastFocus=document.activeElement;const sc=el.closest('section')||document;lbList=[...sc.querySelectorAll('[data-lb]')];showLb(lbList.indexOf(el));lb.classList.add('on');document.getElementById('lbx').focus()}
+function openLb(el){lastFocus=document.activeElement;const sc=el.closest('[data-lbscope]')||el.closest('section')||document;lbList=[...sc.querySelectorAll('[data-lb]')];showLb(lbList.indexOf(el));lb.classList.add('on');document.getElementById('lbx').focus()}
 document.getElementById('lbp').onclick=()=>showLb(lbIdx-1);
 document.getElementById('lbn').onclick=()=>showLb(lbIdx+1);
 {let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)showLb(lbIdx+(dx<0?1:-1));sx=null})}
 function closeLb(){lb.classList.remove('on');if(lastFocus)lastFocus.focus()}
 document.getElementById('lbx').onclick=closeLb;
+lbimg.addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.getElementById('lblink').addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')showLb(lbIdx-1);else if(e.key==='ArrowRight')showLb(lbIdx+1)});
@@ -597,6 +622,9 @@ function wire(r){
  r.querySelectorAll('[data-nmap]').forEach(wireMap);
  r.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();r.querySelector('#dir').scrollIntoView({behavior:'smooth'})});
  r.querySelectorAll('[data-lb]').forEach(t=>{const go=()=>openLb(t);t.addEventListener('click',go);if(t.tagName==='A')t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ r.querySelectorAll('[data-catsl]').forEach(sl=>{const row=sl.closest('.cat'),pv=row.querySelector('[data-cp]'),nx=row.querySelector('[data-cn]');
+  const step=()=>Math.max(200,sl.clientWidth*.8);const upd=()=>{pv.disabled=sl.scrollLeft<=2;nx.disabled=sl.scrollLeft>=sl.scrollWidth-sl.clientWidth-2};
+  pv.onclick=()=>sl.scrollBy({left:-step()});nx.onclick=()=>sl.scrollBy({left:step()});sl.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);sl.querySelectorAll('img').forEach(g=>g.addEventListener('load',upd));upd();});
  const hero=r.querySelector('[data-hero]');
  if(hero){const imgs=hero.querySelectorAll('img');const set=d=>{heroIdx=(heroIdx+d+HA.length)%HA.length;imgs.forEach((g,i)=>{g.style.opacity=0;setTimeout(()=>{g.src='img/'+HA[heroIdx][i]+'.jpg';g.onload=()=>g.style.opacity=1},300)})};
   hero.querySelector('[data-hp]').onclick=()=>set(-1);hero.querySelector('[data-hn]').onclick=()=>set(1);}
