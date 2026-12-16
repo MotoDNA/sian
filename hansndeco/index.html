@@ -177,8 +177,11 @@ header.nav.fl.hid{transform:translateY(-100%)}
 /* 시안 A : Gallery */
 .va{--bg:#fff}
 .va .nav{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px;position:relative;z-index:5}
-header.nav .wm img{height:56px!important;width:56px!important;display:block;filter:none!important;object-fit:contain;opacity:1!important;transform:none!important;position:static!important}
-@media(max-width:760px){header.nav .wm img{height:46px!important;width:46px!important}}
+header.nav .wm img{height:52px!important;width:auto!important;display:block;filter:none!important;object-fit:contain;opacity:1!important;transform:none!important;position:static!important}
+@media(max-width:760px){header.nav .wm img{height:42px!important;width:auto!important}}
+header.nav .wm .lg-c{display:none!important}
+.vb header.nav .wm .lg-g,.vd header.nav:not(.solid) .wm .lg-g{display:none!important}
+.vb header.nav .wm .lg-c,.vd header.nav:not(.solid) .wm .lg-c{display:block!important}
 .va .wm{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.18em;text-decoration:none}
 .va .menu{display:flex;gap:clamp(12px,2.5vw,34px);font-size:14px;flex-wrap:wrap}
 .va .menu a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
@@ -606,7 +609,7 @@ const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">간접
 // ---------- 시안 A ----------
 const HA=['h1','h2','h3'];
 const A={
- nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('a')}</header>`,
+ nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img class="lg-g" src="img/hans-deco-text-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="img/hans-deco-text-cream.svg" alt="" aria-hidden="true"></a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
  <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>커튼·블라인드 · 가구·홈데코 · 인테리어 컨설팅<br>파주 쇼룸 ${ADDR}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  </div></div>
@@ -623,7 +626,7 @@ const A={
 };
 // ---------- 시안 B ----------
 const B={
- nav:()=>`<header class="nav wrap"><a class="wm" href="#b"><img src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('b')}</header>`,
+ nav:()=>`<header class="nav wrap"><a class="wm" href="#b"><img class="lg-g" src="img/hans-deco-text-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="img/hans-deco-text-cream.svg" alt="" aria-hidden="true"></a>${menu('b')}</header>`,
  nav2(){return `<div style="position:relative;height:88px">${this.nav()}</div>`},
  home(){return `<div class="hero">${this.nav()}${im('n38','월넛 침실 간접조명',false)}${im('n09','카멜 가죽 소파 거실',false)}<img class="x3" src="img/n07.jpg" alt="오크 & 마블 키친">
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>빛이 머무는 공간을 만듭니다 · 쇼룸 ${ADDR}</p><a class="btn cta" href="#b-contact">${CTA}</a></div></div>
@@ -639,7 +642,7 @@ const B={
 };
 // ---------- 시안 C ----------
 const C={
- nav:()=>`<header class="nav wrap"><a class="wm" href="#c"><img src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('c')}</header>`,
+ nav:()=>`<header class="nav wrap"><a class="wm" href="#c"><img class="lg-g" src="img/hans-deco-text-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="img/hans-deco-text-cream.svg" alt="" aria-hidden="true"></a>${menu('c')}</header>`,
  home(){return this.nav()+`<div class="hero"><div class="idx enter"><div><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p class="note" style="margin:12px 0 0">쇼룸 ${ADDR} · ${TEL}</p></div>
  <ol>${ORDER.map((id,i)=>`<li><a href="#c-${id}" data-show="${id}" class="${i?'':'on'}">${P[id].name}<span>${P[id].tag.split(' · ')[0]}</span></a></li>`).join('')}</ol>
  <div><a class="btn cta" href="#c-contact">${CTA}</a></div></div>
@@ -657,7 +660,7 @@ const C={
 // ---------- 시안 D ----------
 const PHIL='공간의 품격은 무엇을 더하느냐보다 무엇을 남기느냐에서 시작됩니다.';
 const D={
- nav:(s)=>`<header class="nav wrap${s?' solid':''}"><a class="wm" href="#d"><img src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('d',1)}</header>`,
+ nav:(s)=>`<header class="nav wrap${s?' solid':''}"><a class="wm" href="#d"><img class="lg-g" src="img/hans-deco-text-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="img/hans-deco-text-cream.svg" alt="" aria-hidden="true"></a>${menu('d',1)}</header>`,
  home(){return `<div class="hero">${this.nav()}<div class="ks" data-ks>${['h1','h2','h3','n38'].map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 작업 공간 ${i+1}" class="${i?'':'on'}"${i?' loading="lazy"':''} decoding="async">`).join('')}</div>
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">한스앤데코의 공간 철학</p></section>
