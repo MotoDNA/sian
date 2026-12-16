@@ -548,7 +548,7 @@ const dir=`<section class="dir" id="dir"><h2>오시는 길</h2>
 <div><b>자가용</b><ul><li>내비게이션에 ‘한스앤데코’ 또는 ‘파주시 송학1길 6’을 검색하세요.</li><li>주요 도로에서 오는 길 <span class="ph">[확인 필요]</span></li></ul></div>
 <div><b>주차</b><p>쇼룸 주차 가능 · 주차 대수 <span class="ph">[확인 필요]</span></p></div>
 <div><b>지하철</b><p>경의중앙선 야당역 3번 출구에서 도보 6분 (385m)</p></div>
-<div><b>방문 상담 · 100% 예약제</b><p>쇼룸은 예약하신 분만 방문하실 수 있습니다. 전화나 네이버 예약으로 시간을 잡고 오시면 원단과 샘플을 충분히 보실 수 있습니다.</p></div></div>
+<div><b>방문 상담 · 100% 예약제</b><p>쇼룸은 예약하신 분만 방문하실 수 있습니다(오전 11시 – 오후 7시 · 연중무휴). 전화나 네이버 예약으로 시간을 잡고 오시면 원단과 샘플을 충분히 보실 수 있습니다.</p></div></div>
 <p class="note">시안의 지도는 네이버 지도 화면을 담은 것입니다. 실제 사이트에서는 네이버 지도 API로 같은 지도를 움직이고 확대하는 실제 지도로 넣습니다.</p></section>`;
 
 function wireMap(m){
@@ -576,7 +576,7 @@ const cats=()=>`<div class="cats">${CATS.map((c,ci)=>`<div class="cat" data-lbsc
 const LIT=[['L1off','L1on','카멜 소파 거실'],['n08','n09','카멜 레더 리빙'],['L2off','L2on','거실 TV 벽과 쉬어 커튼'],['n27','n28','월넛 다이닝 룸'],['n37','n38','월넛 & 마블 스위트']];
 const BULB=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="gl" d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3zM9.6 19.5h4.8M10.4 21.5h3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const showroom=v=>`<section class="wrap"><h2>Showroom</h2><div class="show"><div><span class="badge">100% 예약제</span><p class="lead">쇼룸은 <b>예약하신 분만</b> 방문하실 수 있습니다.</p><p class="note" style="margin:0">한 팀씩 충분한 시간을 들여 원단과 가구를 직접 보고 상담할 수 있도록 100% 예약제로 운영합니다. 방문 전 꼭 예약해 주세요.</p></div>
-<div><dl><dt>위치</dt><dd>경기도 ${ADDR} (야당역 3번 출구 도보 6분)</dd><dt>운영 시간</dt><dd>월–토 10:00–18:00 · 일요일 휴무</dd><dt>예약 방법</dt><dd>전화 ${TEL} · 네이버 예약 · 상담 신청</dd><dt>주차</dt><dd>쇼룸 앞 주차 가능</dd></dl>
+<div><dl><dt>위치</dt><dd>경기도 ${ADDR} (야당역 3번 출구 도보 6분)</dd><dt>운영 시간</dt><dd>오전 11시 – 오후 7시 · 연중무휴 (예약 필수)</dd><dt>예약 방법</dt><dd>전화 ${TEL} · 네이버 예약 · 상담 신청</dd><dt>주차</dt><dd>쇼룸 앞 주차 가능</dd></dl>
 <div class="acts"><a class="btn cta" href="#${v}-contact">방문 예약하기</a><a class="out" href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버 예약 ↗</a><a class="out" href="tel:01033065975">전화 예약 ↗</a></div></div></div></section>`;
 const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">간접조명 하나로 같은 공간의 분위기가 달라집니다. 전구 버튼을 누르거나, PC에서는 사진에 마우스를 올리고 휴대폰에서는 0.5초 꾹 눌러 보세요.</p>
 <figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="img/${LIT[0][0]}.jpg" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="img/${LIT[0][1]}.jpg" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
