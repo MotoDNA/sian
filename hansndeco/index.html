@@ -276,7 +276,10 @@ header.nav .wm img{height:56px!important;width:56px!important;display:block;filt
 .vd .wm{font-family:"Noto Serif KR",serif;font-size:21px;text-decoration:none}
 .vd .menu{display:flex;gap:clamp(12px,2.4vw,30px);font-size:15px;flex-wrap:wrap}.vd .menu a{text-decoration:none;padding:10px 0}
 .vd .hero{position:relative;height:100svh;min-height:520px;background:#222;overflow:hidden}
-.vd .hero video{width:100%;height:100%;object-fit:cover}
+.vd .hero .ks{position:absolute;inset:0}
+.vd .hero .ks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1) translateZ(0);backface-visibility:hidden;will-change:transform,opacity;transition:opacity 1.6s ease,transform 9s linear}
+.vd .hero .ks img.on{opacity:1;transform:scale(1.06) translateZ(0)}
+@media(prefers-reduced-motion:reduce){.vd .hero .ks img{transition:opacity .6s ease;transform:none!important}}
 .vd .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 30%,transparent 50%,rgba(0,0,0,.55))}
 .vd .hero .cap{position:absolute;left:var(--g);right:var(--g);bottom:clamp(36px,8vh,80px);z-index:2;color:#fff;max-width:720px}
 .vd .hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,3.8vw,52px);margin-bottom:14px}
@@ -303,6 +306,8 @@ header.nav .wm img{height:56px!important;width:56px!important;display:block;filt
 .btn.cta{background:none!important;border:0!important;color:#262626!important;font-weight:700;padding-inline:0;min-height:44px}
 .btn.cta:hover{text-decoration:underline;text-underline-offset:5px}
 .vb .btn.cta,.vd .hero .btn.cta{color:#fff!important}
+.vc .end .btn.cta{color:#fff!important;font-size:clamp(20px,1.8vw,26px);letter-spacing:.01em;min-height:56px}
+.vc .end .btn.cta::after{content:"→";margin-left:12px;transition:transform .25s}.vc .end .btn.cta:hover::after{transform:translateX(5px)}
 /* 리뷰 */
 .rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);padding:28px 0;border-block:1px solid var(--line);margin:28px 0 22px;align-items:center}
 @media(max-width:760px){.rv-top{grid-template-columns:minmax(0,1fr)}}
@@ -653,7 +658,7 @@ const C={
 const PHIL='공간의 품격은 무엇을 더하느냐보다 무엇을 남기느냐에서 시작됩니다.';
 const D={
  nav:(s)=>`<header class="nav wrap${s?' solid':''}"><a class="wm" href="#d"><img src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('d',1)}</header>`,
- home(){return `<div class="hero">${this.nav()}<video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="작업 공간 영상"></video>
+ home(){return `<div class="hero">${this.nav()}<div class="ks" data-ks>${['h1','h2','h3','n38'].map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 작업 공간 ${i+1}" class="${i?'':'on'}"${i?' loading="lazy"':''} decoding="async">`).join('')}</div>
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">한스앤데코의 공간 철학</p></section>
  <section class="wrap"><h2>Our Service</h2>${cats()}</section>${lit()}${showroom('d')}${rvTeaser('d')}
@@ -715,7 +720,10 @@ function wire(r){
   ['pointerup','pointercancel'].forEach(ev=>f.addEventListener(ev,e=>{if(e.pointerType!=='mouse')off()}));
   f.addEventListener('contextmenu',e=>e.preventDefault());
   f.addEventListener('focus',on);f.addEventListener('blur',off);});
- const pb=r.querySelector('[data-pause]');if(pb){const vd=r.querySelector('video');if(matchMedia('(prefers-reduced-motion:reduce)').matches){vd.pause();vd.removeAttribute('autoplay')}pb.onclick=()=>{if(vd.paused){vd.play();pb.textContent='❙❙';pb.setAttribute('aria-pressed','false')}else{vd.pause();pb.textContent='▶';pb.setAttribute('aria-pressed','true')}}}
+ const ks=r.querySelector('[data-ks]');if(ks){const ims=[...ks.querySelectorAll('img')];let k=0,tm=null,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;const pb=r.querySelector('[data-pause]');
+  const nx=()=>{ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].loading='eager';ims[k].classList.add('on')};
+  const go=()=>{clearInterval(tm);if(run)tm=setInterval(()=>{if(!document.body.contains(ks)){clearInterval(tm);return}nx()},6000)};go();
+  if(pb){const upd=()=>{pb.textContent=run?'❙❙':'▶';pb.setAttribute('aria-pressed',String(!run));pb.setAttribute('aria-label',run?'슬라이드 일시정지':'슬라이드 재생')};upd();pb.onclick=()=>{run=!run;go();upd()}}}
  const ph=r.querySelector('[data-phil]');if(ph){const sp=[...ph.querySelectorAll('span')];const upd=()=>{const b=ph.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.5)));sp.forEach((s,i)=>s.classList.toggle('on',i<p*sp.length+.5))};if(matchMedia('(prefers-reduced-motion:reduce)').matches)sp.forEach(s=>s.classList.add('on'));else{addEventListener('scroll',upd,{passive:true});upd()}}
  r.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const g=k=>(d.get(k)||'-').toString();const box=f.nextElementSibling;box.querySelector('.bub').textContent=`[한스앤데코 상담 신청]\n성함: ${g('n')}\n연락처: ${g('p')}\n단지·평형: ${g('a')} ${g('s')}\n분야: ${g('k')}\n희망 시기: ${g('t')}\n예산: ${g('b')}\n메시지: ${g('m')}`;box.classList.add('on');box.scrollIntoView({block:'nearest'})}));
 }
