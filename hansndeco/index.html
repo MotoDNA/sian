@@ -25,6 +25,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 </style>
 </head>
 <body>
+<div id="pl" class="on" aria-hidden="true"><img src="img/hans-deco-line-green.svg" alt=""></div>
 <div id="app"></div>
 
 <style>
@@ -386,6 +387,12 @@ header.nav .wm .lg-c{display:none!important}
 .nm-me{position:absolute;right:12px;bottom:148px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .nm-logo{position:absolute;right:10px;bottom:8px;font-size:11px;color:#555;background:rgba(255,255,255,.7);padding:1px 5px}.nm-logo b{color:#03c75a;font-weight:800;letter-spacing:.02em}
 .away{display:block;font-size:12.5px;line-height:1.6;opacity:.7;margin-top:6px;font-weight:400}
+#pl{position:fixed;inset:0;z-index:9999;background:#f7f4ee;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s cubic-bezier(.25,1,.5,1),visibility .5s cubic-bezier(.25,1,.5,1)}
+#pl.on{opacity:1;visibility:visible;pointer-events:auto;transition:none}
+#pl img{width:min(240px,56vw);height:auto;opacity:0;transform:scale(.95)}
+#pl.on img{animation:plShow .5s cubic-bezier(.25,1,.5,1) forwards}
+@keyframes plShow{to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#pl.on img{animation:none;opacity:1;transform:none}}
 .btn.nv{background:#03c75a;border-color:#03c75a;color:#fff}
 @media(max-width:560px){.nm-card{top:auto;bottom:10px;left:10px;width:auto;right:60px;padding:10px 12px}.nm-card .cat,.nm-card .sub{display:none}.nm-card .ad{font-size:12px;margin:0}.nm-btn{margin-top:6px}.nm-btn a{padding:6px 0;font-size:13px}.nm-logo{bottom:auto;top:8px}}
 .dir{margin-top:56px}
@@ -752,7 +759,12 @@ function render(){
   html=`<div class="v${v}">${html}</div><a class="back" href="#home">← 시안 목록</a>`;}
  app.innerHTML=html;wire(app);setupNav();lb.classList.remove('on');window.scrollTo(0,0);
 }
-addEventListener('hashchange',render);render();
+const pl=document.getElementById('pl');let plT;
+const isSite=()=>!!V[(location.hash||'').replace('#','').split('-')[0]];
+function plHide(d){clearTimeout(plT);plT=setTimeout(()=>pl.classList.remove('on'),d)}
+function plShow(){clearTimeout(plT);pl.classList.remove('on');void pl.offsetWidth;pl.classList.add('on')}
+addEventListener('hashchange',()=>{if(isSite()){plShow();setTimeout(()=>{render();plHide(350)},150)}else{pl.classList.remove('on');render()}});
+render();if(isSite())plHide(650);else pl.classList.remove('on');
 }
 </script>
 </body>
