@@ -221,7 +221,9 @@ header.nav .wm .lg-c{display:none!important}
 .va h2{font-family:"Noto Serif KR",serif;font-size:clamp(26px,2.8vw,38px);margin-bottom:28px}
 .va .shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}.va .shead h2{margin:0}
 .va .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
-.va .about img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.va .about .ab-pic{position:relative}
+.va .about .ab-pic>img:first-child{aspect-ratio:4/5;object-fit:cover;width:100%;display:block}
+.va .about .ab-badge{position:absolute;top:clamp(14px,2vw,24px);right:clamp(14px,2vw,24px);width:clamp(72px,8vw,104px);height:auto;aspect-ratio:1;filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))}
 .va .about .big{font-family:"Noto Serif KR",serif;font-size:clamp(22px,2.4vw,32px);line-height:1.45;margin:0 0 20px}
 @media(max-width:760px){.va .about{grid-template-columns:minmax(0,1fr)}}
 .va .end{background:var(--warm);text-align:center}
@@ -639,12 +641,12 @@ const A={
  <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>공간을 넘어, 삶의 감각을 설계합니다<br>Interior &amp; Space Consulting · 파주 쇼룸</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  </div></div>
  <section class="wrap"><h2>Our Service</h2>${cats()}</section>${breeze()}${lit()}${showroom('a')}${rvTeaser('a')}
- <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">소재의 깊이와 빛의 여운,<br>취향이 머무는 공간</p>${aboutTxt}</div></div></section>
+ <section class="wrap" id="about"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼')}<img class="ab-badge" src="img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><p class="big">소재의 깊이와 빛의 여운,<br>취향이 머무는 공간</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><h2>상담 신청</h2><p>창 사진 한 장과 좋아하는 분위기 하나면 충분합니다. 나머지는 한스앤데코가 함께 설계합니다.</p><a class="btn cta" href="#a-contact">${CTA}</a></section>`+foot},
  works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
- about(){return this.nav()+`<section class="wrap"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt}</div></div></section><section class="wrap">${facts}</section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
+ about(){return this.nav()+`<section class="wrap"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<img class="ab-badge" src="img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt}</div></div></section><section class="wrap">${facts}</section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('a')}${dir}</section>`+foot},
  reviews(){return reviewsPage('a',this.nav())},
  project(id){return this.nav()+projectBody('a',id)+foot}
