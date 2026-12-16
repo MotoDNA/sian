@@ -546,12 +546,12 @@ const A={
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
  <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>커튼·블라인드 · 가구·홈데코 · 인테리어 컨설팅<br>파주 쇼룸 ${ADDR}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  </div></div>
- <section class="wrap"><h2>전문 분야</h2>${cats()}</section>
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">빛과 소재, 가구의 비례를 하나로 잇는 공간 컨설팅</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><h2>상담 신청</h2><p>원하는 분위기와 창 사진만 있어도 상담이 가능합니다.</p><a class="btn cta" href="#a-contact">${CTA}</a></section>`+foot},
- works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">전문 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
+ works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
  about(){return this.nav()+`<section class="wrap"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt}</div></div></section><section class="wrap">${facts}</section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('a')}${dir}</section>`+foot},
  reviews(){return reviewsPage('a',this.nav())},
@@ -563,11 +563,11 @@ const B={
  nav2(){return `<div style="position:relative;height:88px">${this.nav()}</div>`},
  home(){return `<div class="hero">${this.nav()}${im('n38','월넛 침실 간접조명',false)}${im('n09','카멜 가죽 소파 거실',false)}<img class="x3" src="img/n07.jpg" alt="오크 & 마블 키친">
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>빛이 머무는 공간을 만듭니다 · 쇼룸 ${ADDR}</p><a class="btn cta" href="#b-contact">${CTA}</a></div></div>
- <section class="wrap"><h2>전문 분야</h2>${cats()}</section>
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>
  <section class="wrap" style="background:#1c1916"><h2>한스앤데코</h2>${aboutTxt}<div style="margin-top:28px">${facts}</div></section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap" style="text-align:center"><h2>상담 신청</h2><a class="btn cta" href="#b-contact">${CTA}</a></section>`+foot},
- works(){return this.nav2()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">전문 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('b')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
+ works(){return this.nav2()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('b')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
  about(){return this.nav2()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:24px">한스앤데코 소개</h1>${aboutTxt}<div style="margin-top:28px">${facts}</div></section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav2()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('b')}${dir}</section>`+foot},
  reviews(){return reviewsPage('b',this.nav2())},
@@ -581,10 +581,10 @@ const C={
  <div><a class="btn cta" href="#c-contact">${CTA}</a></div></div>
  <div class="stage">${ORDER.map((id,i)=>`<img src="img/${P[id].cover}.jpg" alt="${P[id].name}" data-st="${id}" class="${i?'':'on'}" ${i>2?'loading="lazy"':''}>`).join('')}</div></div>
  <section class="wrap"><div class="two"><h2>한스앤데코</h2><div>${aboutTxt}</div></div><div style="margin-top:36px">${facts}</div></section>
- <section class="wrap"><h2>전문 분야</h2>${cats()}</section>
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
  <section class="end wrap"><div class="two"><h2 style="margin:0">상담 신청</h2><div><p style="margin:0 0 20px">${TEL} · 인스타그램 메시지로도 상담할 수 있습니다.</p><a class="btn cta" href="#c-contact">${CTA}</a></div></div></section>`+foot},
- works(){return this.nav()+`<section class="wrap"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:28px">전문 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
+ works(){return this.nav()+`<section class="wrap"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('c')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
  about(){return this.nav()+`<section class="wrap"><div class="two"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700">한스앤데코 소개</h1><div>${aboutTxt}</div></div><div style="margin-top:36px">${facts}</div></section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-size:clamp(28px,3.2vw,44px);font-weight:700;margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('c')}${dir}</section>`+foot},
  reviews(){return reviewsPage('c',this.nav())},
@@ -597,10 +597,10 @@ const D={
  home(){return `<div class="hero">${this.nav()}<video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="작업 공간 영상"></video>
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">한스앤데코의 공간 철학</p></section>
- <section class="wrap"><h2>전문 분야</h2>${cats()}</section>
+ <section class="wrap"><h2>Our Service</h2>${cats()}</section>
  <section class="wrap white"><h2>진행 순서</h2>${steps}</section>
  <section class="wrap"><h2>상담 신청</h2>${form('d')}</section>`+foot},
- works(){return this.nav(1)+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">전문 분야</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2><div class="mas">${ORDER.flatMap(id=>P[id].g.slice(0,3).map(k=>`<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`)).join('')}</div>${tmpNote}</section>`+foot},
+ works(){return this.nav(1)+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2><div class="mas">${ORDER.flatMap(id=>P[id].g.slice(0,3).map(k=>`<a data-lb="${k}" data-id="${id}" data-v="d" tabindex="0" role="button" aria-label="${P[id].name} 사진 크게 보기">${im(k,P[id].name)}${ov(id)}</a>`)).join('')}</div>${tmpNote}</section>`+foot},
  about(){return this.nav(1)+`<section class="wrap white"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:24px">소개</h1>${aboutTxt}<div style="margin-top:28px">${facts}</div></section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
  contact(){return this.nav(1)+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('d')}${dir}</section>`+foot},
  reviews(){return reviewsPage('d',this.nav(1))},
