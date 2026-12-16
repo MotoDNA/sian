@@ -545,7 +545,7 @@ const A={
  nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img src="img/hans-deco-circle.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
  <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>커튼·블라인드 · 가구·홈데코 · 인테리어 컨설팅<br>파주 쇼룸 ${ADDR}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
- <div class="hctl"><button data-hp aria-label="이전 사진">←</button><button data-hn aria-label="다음 사진">→</button></div></div></div>
+ </div></div>
  <section class="wrap"><h2>작업 분야</h2>${cats()}</section>
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">빛과 소재, 가구의 비례를 하나로 잇는 공간 컨설팅</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
@@ -640,7 +640,7 @@ function wire(r){
  if(hero){const imgs=[...hero.querySelectorAll('.sl img')],dots=[...hero.querySelectorAll('[data-hd]')];let tm;heroIdx=0;
   const go=n=>{heroIdx=(n+imgs.length)%imgs.length;imgs.forEach((g,k)=>{g.classList.toggle('on',k===heroIdx);if(k===heroIdx)g.loading='eager'});dots.forEach((d,k)=>d.setAttribute('aria-current',k===heroIdx));auto()};
   const auto=()=>{clearTimeout(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(()=>{if(document.body.contains(hero))go(heroIdx+1)},5000)};
-  hero.querySelector('[data-hp]').onclick=()=>go(heroIdx-1);hero.querySelector('[data-hn]').onclick=()=>go(heroIdx+1);dots.forEach((d,k)=>d.onclick=()=>go(k));
+  dots.forEach((d,k)=>d.onclick=()=>go(k));
   let sx=null;hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(heroIdx+(dx<0?1:-1));sx=null});auto();}
  r.querySelectorAll('[data-strip]').forEach(s=>{let t;s.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const max=s.scrollWidth-s.clientWidth;if((e.deltaY>0&&s.scrollLeft>=max-1)||(e.deltaY<0&&s.scrollLeft<=0))return;e.preventDefault();s.style.scrollSnapType='none';s.scrollLeft+=e.deltaY;clearTimeout(t);t=setTimeout(()=>s.style.scrollSnapType='',180)},{passive:false})});
  r.querySelectorAll('[data-show]').forEach(a=>{const f=()=>{r.querySelectorAll('[data-show]').forEach(x=>x.classList.toggle('on',x===a));r.querySelectorAll('[data-st]').forEach(g=>g.classList.toggle('on',g.dataset.st===a.dataset.show))};a.addEventListener('mouseenter',f);a.addEventListener('focus',f)});
