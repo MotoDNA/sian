@@ -327,6 +327,9 @@ const ADDR='파주시 야당동 송학1길 6';
 const CTA='상담 신청하기';
 // 공간 데이터 : 한스앤데코 제공 사진(2026-12-16). 공간 이름은 시안용 임시 이름(tmp:true)
 const P={
+ skyliv:{name:'시티뷰 쉬어 리빙',tmp:1,tag:'거실 · 쉬어 커튼',line:'통창 밖 단지 풍경을 가리지 않도록 아이보리 쉬어 커튼을 천장 간접조명 라인에 맞춰 길게 내린 거실.',cover:'n43',g:['n43','n47']},
+ jade:{name:'그린 마블 키친',tmp:1,tag:'주방 · 다이닝',line:'월넛 우드 천장과 벽장 아래, 그린 마블 상판 아일랜드를 중심에 둔 주방.',cover:'n46',g:['n46','n45']},
+ charcoal:{name:'차콜 트윈 & 마스터 룸',tmp:1,tag:'침실 · 커튼 · 베딩',line:'차콜 헤드보드와 스트라이프 베딩, 암막·쉬어 이중 커튼으로 차분하게 맞춘 침실.',cover:'n49',g:['n49','n44']},
  living:{name:'시티뷰 아이보리 거실',tmp:1,tag:'거실 · 홈스타일링',line:'도시 풍경이 그대로 들어오는 큰 창 앞에 아이보리 모듈 소파를 두고, 우드 수납장과 마블 포인트로 차분하게 정리한 거실.',cover:'n01',g:['n01','n02']},
  oak:{name:'오크 & 마블 키친',tmp:1,tag:'주방 · 다이닝',line:'오크 우드 천장과 벽장 사이에 화이트 마블 아일랜드를 두고, 화이트 체어로 가볍게 맞춘 주방 다이닝.',cover:'n07',g:['n07','n05','n06']},
  camel:{name:'카멜 레더 리빙',tmp:1,tag:'거실 · 쉬어 커튼',line:'웜 화이트 거실에 카멜 가죽 소파를 두고, 쉬어 커튼과 천장 간접조명으로 빛을 부드럽게 거른 집.',cover:'n09',g:['n09','n11','n13','n14','n17'],pairs:[['n08','n09'],['n10','n11'],['n16','n17']]},
@@ -334,7 +337,7 @@ const P={
  walnut:{name:'월넛 다이닝 룸',tmp:1,tag:'다이닝 · 가구',line:'월넛 체어와 벽걸이 선반, 쉬어 커튼으로 작은 공간을 따뜻하게 채운 다이닝.',cover:'n30',g:['n30','n28','n35','n32','n33'],pairs:[['n27','n28'],['n29','n30']]},
  suite:{name:'월넛 & 마블 스위트',tmp:1,tag:'침실 · 주방',line:'월넛 플랫폼 침대와 간접조명 헤드월, 마블 아일랜드 주방까지 한 톤으로 이어지는 집.',cover:'n38',g:['n38','n39','n42','n41'],pairs:[['n37','n38']]}
 };
-const ORDER=['living','oak','camel','twin','walnut','suite'];
+const ORDER=['skyliv','camel','jade','twin','walnut','charcoal','living','oak','suite'];
 const LAND=new Set(['n01','n02','n07','n09','n21','n30','n38','n41']);
 const PORT=new Set(['n31','n32','n33','n34','n40']);
 const im=(k,alt,lazy=true)=>`<img src="img/${k}.jpg" alt="${alt||'한스앤데코 인테리어 사진'}"${lazy?' loading="lazy"':''} decoding="async">`;
@@ -359,7 +362,7 @@ const form=(v)=>`<form class="form" data-form>
 <div class="full"><button class="btn cta" type="submit">${CTA}</button></div>
 </form>
 <div class="msg" data-msg><b>대표님 메신저에는 이렇게 도착합니다 (예시)</b><div class="bub"></div><p class="note" style="margin:10px 0 0">시안이라 실제로 전송되지 않습니다. 실제 구축 때 카카오 알림톡(발송 서비스·채널·문구 승인 필요, 건당 비용 발생) 또는 무료 ‘나에게 보내기’(1명만 수신)로 연결합니다.</p></div>`;
-const foot=`<footer class="foot wrap">HAN’S &amp; DECO 한스앤데코 · 쇼룸 ${ADDR} · ${TEL}<br>대표 한승희 · 사업자등록번호 <span class="ph">[번호]</span></footer>`;
+const foot=`<footer class="foot wrap">HAN’S &amp; DECO 한스앤데코 · 쇼룸 ${ADDR} · ${TEL}<br>대표 한승희 · 사업자등록번호 342-22-01787</footer>`;
 const menu=(v,ko)=>{const L=ko?['소개','작업','리뷰','상담','인스타그램']:['About','Works','Reviews','Contact','Instagram'];return `<nav class="menu" aria-label="메뉴"><a href="#${v}-about">${L[0]}</a><a href="#${v}-works">${L[1]}</a><a href="#${v}-reviews">${L[2]}</a><a href="#${v}-contact">${L[3]}</a><a href="${IG}" target="_blank" rel="noopener">${L[4]}</a></nav>`};
 const projectBody=(v,id)=>{const p=P[id];const g=p.g.map((k,i)=>`<div class="${LAND.has(k)?'w':''}">${im(k,p.name+' 사진 '+(i+1),i>1)}</div>`).join('');
  const lt=p.pairs?`<h2 style="margin-top:56px">조명 켜기 · 끄기</h2><p class="note" style="margin:-8px 0 20px">같은 자리에서 찍은 두 장입니다. PC에서는 사진에 마우스를 올리면, 휴대폰에서는 0.5초 꾹 누르면 간접조명을 켠 모습으로 바뀝니다.</p><div class="lts">${p.pairs.map(([a,b])=>`<figure class="lt" data-lt tabindex="0" aria-label="${p.name} 조명 켜고 끄기 비교 사진"><img src="img/${a}.jpg" alt="${p.name} 조명 끈 모습" loading="lazy"><img src="img/${b}.jpg" alt="${p.name} 조명 켠 모습" loading="lazy"><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>`).join('')}</div>`:'';
@@ -500,14 +503,14 @@ function wireMap(m){
  new ResizeObserver(()=>draw()).observe(m);
 }
 // ---------- 시안 A ----------
-const HA=[['n01','n09','n38'],['n07','n21','n30'],['n42','n17','n28']];
+const HA=[['n43','n09','n38'],['n01','n46','n49'],['n07','n21','n30'],['n42','n17','n28']];
 const A={
  nav:()=>`<header class="nav wrap"><a class="wm" href="#a">HAN’S &amp; DECO</a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero>${HA[0].map((k,i)=>im(k,'한스앤데코 대표 사진',false)).join('')}
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  <div class="hctl"><button data-hp aria-label="이전 사진">←</button><button data-hn aria-label="다음 사진">→</button></div></div></div>
  <section class="wrap"><div class="shead"><h2>작업 공간</h2><a class="btn" href="#a-works">전체 작업 보기</a></div>${tiles('a')}</section>
- <section class="wrap"><h2>디테일</h2><div class="strip" data-strip>${['n05','n11','n14','n19','n23','n28','n33','n35','n39','n41','n40'].map(k=>im(k,'디테일 사진')).join('')}</div><p class="hint">스크롤로 넘겨 보기 →</p></section>
+ <section class="wrap"><h2>디테일</h2><div class="strip" data-strip>${['n45','n05','n11','n44','n14','n19','n48','n23','n28','n33','n35','n39','n41','n40'].map(k=>im(k,'디테일 사진')).join('')}</div><p class="hint">스크롤로 넘겨 보기 →</p></section>
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">빛과 소재, 가구의 비례를 하나로 잇는 공간 컨설팅</p>${aboutTxt}</div></div></section>
  <section class="wrap">${facts}</section>
  <section class="wrap"><h2>진행 순서</h2>${steps}</section>
