@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>한스앤데코 홈페이지 시안 A–D</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><title>한스앤데코 홈페이지 시안 A–D</title>
 <meta name="claude:search" content="파주 야당동 인테리어 컨설팅·커튼·홈스타일링 업체 한스앤데코의 홈페이지 시안 비교 페이지. 시안 A~D 중 하나를 고르면 메인, 작업 목록, 공간 상세, 고객 리뷰(별점·사진 리뷰 작성), 상담·오시는 길 페이지가 열린다. 사진 중심 포트폴리오 사이트 시안.">
 <meta name="description" content="한스앤데코 홈페이지 시안 A–D 비교">
 <meta property="og:title" content="한스앤데코 홈페이지 시안">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap">
 <style>
-:root{--ink:#1d1b19;--mute:#77716a;--line:#e4dfd8;--bg:#fff;--warm:#f3efe9;--acc:#8f2a33;--g:clamp(16px,3.2vw,48px)}
+:root{--ink:#1d1b19;--mute:#77716a;--line:#e4dfd8;--bg:#fff;--warm:#f2ede2;--acc:#62675A;--g:clamp(16px,3.2vw,48px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 .cats{display:grid;gap:clamp(48px,6vw,88px)}
 .cat{display:grid;grid-template-columns:minmax(220px,.32fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);align-items:start}
 .cat-h .no{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.2em;color:var(--acc)}
-.vb .cat-h .no{color:#c9a27a}
+.vb .cat-h .no{color:#aab09a}
 .cat-h h3{font-family:"Noto Serif KR",serif;font-size:clamp(22px,2.2vw,30px);margin:6px 0 12px;line-height:1.3}
 .cat-h p{margin:0 0 18px;color:var(--mute);font-size:15px}
 .cat-h .cnt{font-size:13px;color:var(--mute)}
@@ -142,6 +142,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 /* 시안 A : Gallery */
 .va{--bg:#fff}
 .va .nav{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px;position:relative;z-index:5}
+.wm img{height:30px;width:auto;display:block}
 .va .wm{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.18em;text-decoration:none}
 .va .menu{display:flex;gap:clamp(12px,2.5vw,34px);font-size:14px;flex-wrap:wrap}
 .va .menu a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
@@ -154,12 +155,15 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 .va .hdots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .va .hdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transition:.3s}
 .va .hdots button[aria-current="true"]::before{background:#fff;width:22px;border-radius:4px}
-.va .hero .cap{position:absolute;left:0;bottom:0;background:#fff;padding:26px 30px 0 0;max-width:min(560px,90%)}
-.va .hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,3vw,44px);margin-bottom:12px}
-.va .hero p{margin:0 0 18px;color:var(--mute)}
+.va .hero .cap{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(24px,6vh,64px);max-width:min(560px,86%);z-index:1;color:#f2ede2}
+.va .hero .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(20,20,16,.55),rgba(20,20,16,.12) 45%,rgba(20,20,16,0) 70%);pointer-events:none}
+.va .hero h1{margin:0 0 18px;line-height:0}
+.va .hero h1 img{width:clamp(200px,24vw,360px);height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.25))}
+.va .hero p{margin:0 0 14px;color:#f2ede2;font-size:clamp(15px,1.25vw,18px);letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.va .hero .btn.cta{color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .va .hctl{position:absolute;right:0;top:0;display:flex;background:#fff;z-index:2}
 .va .hctl button{width:52px;height:52px;border:0;background:#fff;cursor:pointer;font-size:20px}
-@media(max-width:760px){.va .hero{height:auto;min-height:0;overflow:visible}.va .hero .sl{position:relative;inset:auto;aspect-ratio:4/5}.va .hero .cap{position:static;padding:22px 0 0}.va .hctl{top:0;bottom:auto}}
+@media(max-width:760px){.va .hero{height:auto;min-height:0;overflow:visible}.va .hero .sl{position:relative;inset:auto;aspect-ratio:4/5}.va .hero .cap{left:18px;bottom:16px;right:110px}.va .hero p{font-size:13px}.va .hero h1 img{width:170px}.va .hctl{top:0;bottom:auto}}
 .va section{padding-block:clamp(56px,8vw,110px)}
 .va h2{font-family:"Noto Serif KR",serif;font-size:clamp(26px,2.8vw,38px);margin-bottom:28px}
 .va .shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}.va .shead h2{margin:0}
@@ -269,7 +273,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 .rv-score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .rv-score b{font-size:clamp(44px,5vw,64px);line-height:1;font-weight:600}
 .rv-score small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-.st{color:var(--acc);letter-spacing:2px;font-size:18px}.vb .st,.vd .hero .st{color:#e3b2a3}
+.st{color:var(--acc);letter-spacing:2px;font-size:18px}.vb .st,.vd .hero .st{color:#c3c8b2}
 .rv-tags h3{font-size:15px;margin:0 0 12px}
 .rv-tags div{display:grid;grid-template-columns:9em minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
 .rv-tags i{display:block;height:6px;background:var(--line);position:relative}.rv-tags i s{position:absolute;inset:0 auto 0 0;background:var(--acc)}
@@ -303,7 +307,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 .rvm label{display:grid;gap:6px;font-size:14px}.rvm .full{grid-column:1/-1}
 .rvm input,.rvm select,.rvm textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #d9d3cb;background:#fff;color:#1d1b19;min-height:44px;border-radius:0}
 @media(max-width:560px){.rvm form{grid-template-columns:minmax(0,1fr)}}
-.stars{display:flex;gap:4px}.stars button{font-size:30px;line-height:1;border:0;background:none;color:#d9d3cb;cursor:pointer;padding:2px;min-width:40px;min-height:44px}.stars button.on{color:#8f2a33}
+.stars{display:flex;gap:4px}.stars button{font-size:30px;line-height:1;border:0;background:none;color:#d9d3cb;cursor:pointer;padding:2px;min-width:40px;min-height:44px}.stars button.on{color:#62675A}
 .pick{display:flex;gap:6px;flex-wrap:wrap}.pick .chip{color:#1d1b19;border-color:#d9d3cb}.pick .chip[aria-pressed=true]{background:#1d1b19;color:#fff}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs span{position:relative;width:72px;height:72px}.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button{position:absolute;top:2px;right:2px;width:24px;height:24px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px;line-height:1}
 .err{color:#a1222c;font-size:14px;min-height:20px;margin:0}
@@ -537,9 +541,9 @@ const cats=()=>`<div class="cats">${CATS.map((c,ci)=>`<div class="cat" data-lbsc
 // ---------- 시안 A ----------
 const HA=['h1','h2','h3'];
 const A={
- nav:()=>`<header class="nav wrap"><a class="wm" href="#a">HAN’S &amp; DECO</a>${menu('a')}</header>`,
+ nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img src="img/hans-deco-wide.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
- <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
+ <div class="cap enter"><h1><img src="img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>커튼·블라인드 · 가구·홈데코 · 인테리어 컨설팅<br>파주 쇼룸 ${ADDR}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  <div class="hctl"><button data-hp aria-label="이전 사진">←</button><button data-hn aria-label="다음 사진">→</button></div></div></div>
  <section class="wrap"><h2>작업 분야</h2>${cats()}</section>
  <section class="wrap" id="about"><div class="about">${im('n32','월넛 다이닝과 쉬어 커튼')}<div><p class="big">빛과 소재, 가구의 비례를 하나로 잇는 공간 컨설팅</p>${aboutTxt}</div></div></section>
@@ -554,7 +558,7 @@ const A={
 };
 // ---------- 시안 B ----------
 const B={
- nav:()=>`<header class="nav wrap"><a class="wm" href="#b">HAN’S &amp; DECO</a>${menu('b')}</header>`,
+ nav:()=>`<header class="nav wrap"><a class="wm" href="#b"><img src="img/hans-deco-wide-white.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('b')}</header>`,
  nav2(){return `<div style="position:relative;height:88px">${this.nav()}</div>`},
  home(){return `<div class="hero">${this.nav()}${im('n38','월넛 침실 간접조명',false)}${im('n09','카멜 가죽 소파 거실',false)}<img class="x3" src="img/n07.jpg" alt="오크 & 마블 키친">
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>빛이 머무는 공간을 만듭니다 · 쇼룸 ${ADDR}</p><a class="btn cta" href="#b-contact">${CTA}</a></div></div>
@@ -570,7 +574,7 @@ const B={
 };
 // ---------- 시안 C ----------
 const C={
- nav:()=>`<header class="nav wrap"><a class="wm" href="#c">HAN’S &amp; DECO</a>${menu('c')}</header>`,
+ nav:()=>`<header class="nav wrap"><a class="wm" href="#c"><img src="img/hans-deco-wide.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('c')}</header>`,
  home(){return this.nav()+`<div class="hero"><div class="idx enter"><div><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p class="note" style="margin:12px 0 0">쇼룸 ${ADDR} · ${TEL}</p></div>
  <ol>${ORDER.map((id,i)=>`<li><a href="#c-${id}" data-show="${id}" class="${i?'':'on'}">${P[id].name}<span>${P[id].tag.split(' · ')[0]}</span></a></li>`).join('')}</ol>
  <div><a class="btn cta" href="#c-contact">${CTA}</a></div></div>
@@ -588,7 +592,7 @@ const C={
 // ---------- 시안 D ----------
 const PHIL='공간의 품격은 무엇을 더하느냐보다 무엇을 남기느냐에서 시작됩니다.';
 const D={
- nav:(s)=>`<header class="nav wrap${s?' solid':''}"><a class="wm" href="#d">한스앤데코</a>${menu('d',1)}</header>`,
+ nav:(s)=>`<header class="nav wrap${s?' solid':''}"><a class="wm" href="#d"><img src="img/hans-deco-wide${s?'':'-white'}.svg" alt="HANS &amp; DECO 한스앤데코"></a>${menu('d',1)}</header>`,
  home(){return `<div class="hero">${this.nav()}<video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="작업 공간 영상"></video>
  <div class="cap enter"><h1>파주 쇼룸, 커튼·홈스타일링 인테리어 컨설팅</h1><p>쇼룸 ${ADDR} · ${TEL}</p><a class="btn cta" href="#d-contact">${CTA}</a></div><button class="pause" data-pause aria-pressed="false" aria-label="영상 일시정지">❙❙</button></div>
  <section class="wrap white"><p class="phil" data-phil>${PHIL.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="note" style="margin-top:20px">한스앤데코의 공간 철학</p></section>
