@@ -301,10 +301,10 @@ footer{color:var(--soft);font-size:16px}footer .wrap{border-top:1px solid var(--
 <script>
 {
 const $=i=>document.getElementById(i);
-/* 회원 명단: 이 목록만 고치면 화면이 바뀝니다. n 회사, k 분야, d 소개, p 회원 이름, a 위치(시·구까지), l 로고 파일(img/members), u 홈페이지·인스타그램. 연락처는 넣지 않습니다 */
+/* 회원 명단: 이 목록만 고치면 화면이 바뀝니다. n 회사, k 분야, d 소개, p 회원 이름, a 위치(시·구까지), l 로고 파일(img/members), bg 로고 칸 바탕색(흰 글자 로고용), u 홈페이지·인스타그램. 연락처는 넣지 않습니다 */
 const members=[
- {n:'Activa Korea',k:'자재',d:'습식 PU 등 표지 소재 공급. 경기도 파주'},
- {n:'DNA LABS',k:'IT',d:'웹페이지, 앱, 소프트웨어 개발'},
+ {n:'Activa Korea',k:'자재',d:'습식 PU 등 표지 소재 공급. 경기도 파주',l:'activa'},
+ {n:'DNA LABS',k:'IT',d:'웹페이지, 앱, 소프트웨어 개발',l:'dnalabs.svg',bg:'#07090c'},
  {n:'(주)플러스텍',k:'제조',d:'실크인쇄, CNC가공, 가종부자재(tape, poron, sponge)',p:'조정흠',a:'고양시 일산동구',l:'plustech',u:'https://www.instagram.com/plustech1127/'},
  {n:'BKT',k:'인쇄',d:'디자인부터 인쇄, 제본까지 한 번에. 자동 기계 보유',p:'신기루',a:'고양시 일산동구',l:'bkt'},
  {n:'현진기획인쇄',k:'인쇄',d:'출판인쇄 전문',p:'권용덕',a:'고양시 일산동구',l:'hyunjin'},
@@ -320,7 +320,7 @@ let kind='전체';
 const draw=k=>{kind=k;const q=$('q').value.trim().toLowerCase(),hit=members.filter(m=>(k==='전체'||m.k===k)&&(m.n+m.k+m.d+(m.p||'')+(m.a||'')).toLowerCase().includes(q));$('none').hidden=!!hit.length;$('ml').hidden=!hit.length;$('ml').replaceChildren(...hit.map(card))};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const card=m=>{const li=el('li'),lg=el('div','lg'),b=el('div','b'),h=el('div','h');
- if(m.l){const i=el('img');i.src='img/members/'+m.l+'.png';i.alt=m.n+' 로고';i.loading='lazy';lg.append(i)}else{lg.append(el('span','',m.n));lg.setAttribute('aria-hidden','true')}
+ if(m.l){const i=el('img');i.src='img/members/'+m.l+(m.l.includes('.')?'':'.png');if(m.bg)lg.style.background=m.bg;i.alt=m.n+' 로고';i.loading='lazy';lg.append(i)}else{lg.append(el('span','',m.n));lg.setAttribute('aria-hidden','true')}
  h.append(el('h3','',m.n),el('span','tag',m.k));b.append(h,el('p','',m.d));
  const who=[m.p,m.a].filter(Boolean).join(' · ');if(who||m.u){const w=el('p','who',who);if(m.u){const a=el('a','','인스타그램');a.href=m.u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',m.n+' 인스타그램 (새 창)');w.append(a)}b.append(w)}
  li.append(lg,b);return li};
