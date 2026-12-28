@@ -333,6 +333,9 @@ const members=[
  {n:'(구)유스토리디자인',k:'디자인',d:'패키지, 로고, 웹 등 각종 디자인과 브랜딩. 현재 프리랜서 디자이너',p:'이유정',a:'고양시 덕양구',l:'ustory',u:'https://www.instagram.com/ustory_design/'},
  {n:'광고언니',k:'간판',d:'옥외광고, 간판, 실사출력. 디자인부터 제작, 시공까지 원스톱',p:'변혜진',a:'고양시 일산서구',l:'gwanggo-unni',u:'https://www.instagram.com/sign.didi/'},
  {n:'(주)시영',k:'인테리어',d:'상업공간 인테리어 설계 및 시공 전문',p:'고성재',a:'고양시 일산동구',l:'siyoung'}];
+/* 게재 순서: 영문 A-Z 먼저, 그다음 한글 가나다순. (주), (구)는 빼고 비교 */
+const sortName=m=>m.n.replace(/^\([^)]*\)\s*/,''),isKo=m=>/^[가-힣]/.test(sortName(m));
+members.sort((a,b)=>isKo(a)-isKo(b)||sortName(a).localeCompare(sortName(b),'ko'));
 let kind='전체';
 const draw=k=>{kind=k;const q=$('q').value.trim().toLowerCase(),hit=members.filter(m=>(k==='전체'||m.k===k)&&(m.n+m.k+m.d+(m.p||'')+(m.a||'')).toLowerCase().includes(q));$('none').hidden=!!hit.length;$('ml').hidden=!hit.length;$('ml').replaceChildren(...hit.map(card))};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
